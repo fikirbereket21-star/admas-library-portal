@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kaya Budgeting | ካያ በጀቲንግ</title>
+    <!-- PWA Meta Tags & Custom SVG App Icon -->
+    <meta name="theme-color" content="#065f46">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kaya Budget">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23065f46'/%3E%3Crect x='10' y='16' width='44' height='32' rx='8' fill='%2310b981'/%3E%3Ccircle cx='44' cy='32' r='7' fill='%23fbbf24'/%3E%3Cpath d='M18 22v20M18 32l11-10M18 32l11 10' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23065f46'/%3E%3Crect x='10' y='16' width='44' height='32' rx='8' fill='%2310b981'/%3E%3Ccircle cx='44' cy='32' r='7' fill='%23fbbf24'/%3E%3Cpath d='M18 22v20M18 32l11-10M18 32l11 10' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans Ethiopic"', 'sans-serif'],
+                    },
+                    colors: {
+                        kaya: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-kaya-100 selection:text-kaya-900">
+
+    <!-- Main Mobile-First App Container -->
+    <div class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative flex flex-col pb-24 border-x border-slate-200/60">
+        
+        <!-- Top Header -->
+        <header class="bg-gradient-to-br from-kaya-800 via-kaya-700 to-kaya-900 text-white px-5 pt-6 pb-8 rounded-b-3xl shadow-lg relative overflow-hidden">
+            <!-- Decorative subtle circles -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full pointer-events-none"></div>
+            <div class="absolute bottom-2 -left-10 w-28 h-28 bg-gold-400/10 rounded-full pointer-events-none"></div>
+
+            <!-- Brand Logo & Language Switcher -->
+            <div class="flex items-center justify-between relative z-10 mb-5">
+                <div class="flex items-center gap-3">
+                    <!-- Custom Kaya Budgeting SVG Logo (Wallet + Growth Coin + Stylized K) -->
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-kaya-950/60 p-1.5 border border-white/20 shadow-md flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Wallet Body -->
+                            <rect x="6" y="14" width="46" height="36" rx="10" fill="#10b981"/>
+                            <path d="M6 24C6 18.4772 10.4772 14 16 14H42C47.5228 14 52 18.4772 52 24V26H6V24Z" fill="#059669"/>
+                            <!-- Stylized K Emblem -->
+                            <path d="M16 23V43M16 33L27 23M16 33L27 43" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Gold Growth Coin & Clasp -->
+                            <circle cx="48" cy="34" r="10" fill="#fbbf24" stroke="#064e3b" stroke-width="2.5"/>
+                            <path d="M48 29.5V38.5M45 32.5L48 29.5L51 32.5" stroke="#064e3b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-lg leading-tight tracking-tight" data-i18n="appName">Kaya Budgeting</h1>
+                        <p class="text-[11px] text-kaya-200 font-medium flex items-center gap-1 mt-0.5">
+                            <i data-lucide="calendar" class="w-3 h-3 text-gold-400"></i>
+                            <span id="ethiopianDateDisplay">Tahsas 2019 E.C.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bilingual Toggle Pill (Defaults to English, click to switch to Amharic) -->
+                <button id="langToggleBtn" onclick="toggleLanguage()" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 transition-all backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold border border-white/25 shadow-sm">
+                    <i data-lucide="languages" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span id="langToggleText">አማርኛ</span>
+                </button>
+            </div>
+
+            <!-- Total Net Balance Card -->
+            <div class="relative z-10">
+                <p class="text-kaya-200 text-xs font-medium uppercase tracking-wider mb-1" data-i18n="totalBalance">Total Net Balance</p>
+                <div class="flex items-baseline gap-2">
+                    <h2 id="totalBalanceDisplay" class="text-3xl font-extrabold tracking-tight text-white">0.00</h2>
+                    <span class="text-sm font-bold text-gold-400" data-i18n="currency">ETB</span>
+                </div>
+
+                <!-- Monthly Income vs Expense Mini Summary -->
+                <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-white/15">
+                    <div class="flex items-center gap-2.5 bg-white/10 rounded-2xl p-2.5 backdrop-blur-sm">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0">
+                            <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] text-kaya-200 truncate" data-i18n="monthlyIncome">Monthly Income</p>
+                            <p id="monthlyIncomeDisplay" class="text-sm font-bold text-white truncate">0 ETB</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 bg-white/10 rounded-2xl p-2.5 backdrop-blur-sm">
+                        <div class="w-8 h-8 rounded-xl bg-rose-400/20 text-rose-300 flex items-center justify-center shrink-0">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] text-kaya-200 truncate" data-i18n="monthlyExpense">Monthly Expense</p>
+                            <p id="monthlyExpenseDisplay" class="text-sm font-bold text-white truncate">0 ETB</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Budget Alert Banner (80% / 100% Pezana-style warning) -->
+        <div id="budgetAlertContainer" class="px-4 mt-4 hidden">
+            <div id="budgetAlertBox" class="rounded-2xl p-3.5 border flex items-start gap-3 shadow-sm transition-all">
+                <i id="budgetAlertIcon" data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                <div class="text-xs leading-relaxed">
+                    <p id="budgetAlertTitle" class="font-bold mb-0.5"></p>
+                    <p id="budgetAlertDesc" class="opacity-90"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 1: HOME / DASHBOARD -->
+        <main id="tab-home" class="tab-content px-4 pt-5 space-y-6 flex-1">
+            
+            <!-- Wallets / Accounts Section -->
+            <section>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-sm text-slate-800" data-i18n="myAccounts">My Accounts</h3>
+                    <span class="text-[11px] text-slate-400 font-medium" data-i18n="tapToFilter">4 Wallets</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5" id="accountsGrid">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- Monthly Budget Progress Card -->
+            <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-7 h-7 rounded-lg bg-kaya-50 text-kaya-600 flex items-center justify-center">
+                            <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-800" data-i18n="monthlyBudget">Monthly Budget</h3>
+                    </div>
+                    <button onclick="switchTab('budget')" class="text-xs font-semibold text-kaya-600 hover:text-kaya-700 flex items-center gap-0.5">
+                        <span data-i18n="editBudget">Edit</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <div class="flex justify-between items-baseline text-xs mb-2">
+                    <span class="text-slate-500">
+                        <span data-i18n="spent">Spent:</span> <strong id="budgetSpentText" class="text-slate-800">0</strong>
+                    </span>
+                    <span class="text-slate-500">
+                        <span data-i18n="limit">Limit:</span> <strong id="budgetLimitText" class="text-slate-800">0</strong>
+                    </span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="budgetProgressBar" class="h-full bg-kaya-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between items-center mt-2 text-[11px]">
+                    <span id="budgetPercentageText" class="font-bold text-kaya-700">0%</span>
+                    <span id="budgetRemainingText" class="text-slate-500"></span>
+                </div>
+            </section>
+
+            <!-- Recent Transactions -->
+            <section>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-sm text-slate-800" data-i18n="recentTransactions">Recent Transactions</h3>
+                    <button onclick="switchTab('history')" class="text-xs font-semibold text-kaya-600 hover:underline" data-i18n="seeAll">See All</button>
+                </div>
+                <div id="recentTransactionsList" class="space-y-2.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 2: ANALYTICS & BUDGET SETTINGS -->
+        <main id="tab-budget" class="tab-content hidden px-4 pt-5 space-y-5 flex-1">
+            <!-- Set Overall Monthly Budget Card -->
+            <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70">
+                <h3 class="font-bold text-base text-slate-800 mb-1" data-i18n="setBudgetTitle">Set Monthly Spending Limit</h3>
+                <p class="text-xs text-slate-500 mb-4" data-i18n="setBudgetDesc">Kaya will alert you when your spending reaches 80% of your budget.</p>
+                
+                <div class="flex gap-2">
+                    <div class="relative flex-1">
+                        <input type="number" id="budgetInput" placeholder="15000" class="w-full pl-3.5 pr-12 py-3 rounded-xl border border-slate-200 focus:border-kaya-500 focus:ring-2 focus:ring-kaya-500/20 outline-none font-bold text-slate-800 text-sm">
+                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400" data-i18n="currency">ETB</span>
+                    </div>
+                    <button onclick="saveBudgetLimit()" class="bg-kaya-600 hover:bg-kaya-700 active:scale-95 text-white font-semibold px-5 py-3 rounded-xl text-sm transition-all shadow-sm" data-i18n="save">
+                        Save
+                    </button>
+                </div>
+            </section>
+
+            <!-- Category Budgets & Breakdown Analytics -->
+            <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70">
+                <div class="flex items-center justify-between mb-1">
+                    <h3 class="font-bold text-base text-slate-800" data-i18n="expenseByCategory">Category Budgets & Spending</h3>
+                </div>
+                <p class="text-xs text-slate-500 mb-4" data-i18n="expenseByCategoryDesc">Set category limits & track 80% alerts</p>
+                
+                <div id="categoryBreakdownList" class="space-y-4">
+                    <!-- Category bars & per-category budget inputs rendered dynamically -->
+                </div>
+            </section>
+
+            <!-- Data Backup & Reset Tools -->
+            <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70 space-y-3">
+                <h3 class="font-bold text-sm text-slate-800" data-i18n="dataManagement">Data Management (Backup & Reset)</h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="exportDataCSV()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">
+                        <i data-lucide="download" class="w-4 h-4 text-kaya-600"></i>
+                        <span data-i18n="exportCsv">Export CSV</span>
+                    </button>
+                    <button onclick="openResetConfirm()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-rose-200 bg-rose-50/50 hover:bg-rose-50 text-xs font-semibold text-rose-600 transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        <span data-i18n="resetData">Reset Data</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 3: FULL HISTORY -->
+        <main id="tab-history" class="tab-content hidden px-4 pt-5 space-y-4 flex-1">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base text-slate-800" data-i18n="allHistory">All Transactions</h3>
+                <select id="accountFilterSelect" onchange="renderAll()" class="text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-700 outline-none">
+                    <option value="all" data-i18n="allAccounts">All Accounts</option>
+                    <option value="cash" data-i18n="acc_cash">Cash</option>
+                    <option value="telebirr" data-i18n="acc_telebirr">Telebirr</option>
+                    <option value="cbebirr" data-i18n="acc_cbebirr">CBE Birr</option>
+                    <option value="bank" data-i18n="acc_bank">Bank</option>
+                </select>
+            </div>
+
+            <div id="fullHistoryList" class="space-y-2.5">
+                <!-- Full list rendered here -->
+            </div>
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-6 py-2.5 flex items-center justify-between z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-kaya-600 font-bold text-[11px] p-1">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span data-i18n="navHome">Home</span>
+            </button>
+
+            <!-- Center Floating Action Button (+) -->
+            <button onclick="openAddModal()" class="w-14 h-14 -mt-8 rounded-2xl bg-gradient-to-tr from-kaya-700 to-kaya-500 text-white shadow-lg shadow-kaya-600/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-all border-4 border-slate-50">
+                <i data-lucide="plus" class="w-7 h-7 stroke-[2.5]"></i>
+            </button>
+
+            <button onclick="switchTab('budget')" id="nav-budget" class="nav-btn flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px] p-1">
+                <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                <span data-i18n="navBudget">Budget</span>
+            </button>
+
+            <button onclick="switchTab('history')" id="nav-history" class="nav-btn flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px] p-1">
+                <i data-lucide="list" class="w-5 h-5"></i>
+                <span data-i18n="navHistory">History</span>
+            </button>
+        </nav>
+
+        <!-- ADD TRANSACTION MODAL -->
+        <div id="addModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center">
+            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-lg text-slate-800" data-i18n="addTransactionTitle">New Transaction</h3>
+                    <button onclick="closeAddModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <form id="transactionForm" onsubmit="handleAddTransaction(event)" class="space-y-4">
+                    <!-- Transaction Type Toggle (Expense vs Income) -->
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl">
+                        <button type="button" id="typeExpenseBtn" onclick="setTxType('expense')" class="py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm transition-all" data-i18n="expense">
+                            Expense
+                        </button>
+                        <button type="button" id="typeIncomeBtn" onclick="setTxType('income')" class="py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all" data-i18n="income">
+                            Income
+                        </button>
+                    </div>
+
+                    <!-- Amount Input -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="amountLabel">Amount (ETB)</label>
+                        <div class="relative">
+                            <input type="number" id="txAmount" step="0.01" min="0.01" required placeholder="0.00" class="w-full text-2xl font-extrabold text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 pr-14 focus:border-kaya-500 focus:bg-white outline-none">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-sm text-kaya-600" data-i18n="currency">ETB</span>
+                        </div>
+                    </div>
+
+                    <!-- Account Selection (Ethiopian Wallets) -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="accountLabel">Select Account</label>
+                        <div class="grid grid-cols-2 gap-2" id="modalAccountOptions">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="txAccount" value="telebirr" checked class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-kaya-600 peer-checked:bg-kaya-50 text-xs font-semibold flex items-center gap-2 transition-all">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                                    <span data-i18n="acc_telebirr">Telebirr</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="txAccount" value="cash" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-kaya-600 peer-checked:bg-kaya-50 text-xs font-semibold flex items-center gap-2 transition-all">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    <span data-i18n="acc_cash">Cash</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="txAccount" value="bank" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-kaya-600 peer-checked:bg-kaya-50 text-xs font-semibold flex items-center gap-2 transition-all">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                                    <span data-i18n="acc_bank">Bank (CBE/Other)</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="txAccount" value="cbebirr" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-kaya-600 peer-checked:bg-kaya-50 text-xs font-semibold flex items-center gap-2 transition-all">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                    <span data-i18n="acc_cbebirr">CBE Birr</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Category Selection -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="categoryLabel">Category</label>
+                        <select id="txCategory" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-800 outline-none focus:border-kaya-500">
+                            <!-- Populated dynamically based on language & type -->
+                        </select>
+                    </div>
+
+                    <!-- Note & Date -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="noteLabel">Note (Optional)</label>
+                            <input type="text" id="txNote" placeholder="..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-medium outline-none focus:border-kaya-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="dateLabel">Date</label>
+                            <input type="date" id="txDate" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-medium outline-none focus:border-kaya-500">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-kaya-600 hover:bg-kaya-700 active:scale-[0.99] text-white font-bold py-3.5 rounded-2xl shadow-md shadow-kaya-600/20 text-sm transition-all mt-2" data-i18n="saveTransaction">
+                        Save Transaction
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- CUSTOM CONFIRMATION / TOAST MODAL (No native alert/confirm) -->
+        <div id="confirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl p-5 max-w-xs w-full shadow-xl text-center space-y-4">
+                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="alert-circle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-base text-slate-800" data-i18n="confirmResetTitle">Reset all app data?</h4>
+                    <p class="text-xs text-slate-500 mt-1" data-i18n="confirmResetDesc">All your recorded transactions and balances will be cleared.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs" data-i18n="cancel">Cancel</button>
+                    <button onclick="executeResetData()" class="py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-xs" data-i18n="confirmYes">Yes, Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Toast Notification -->
+        <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 hidden transition-opacity">
+            <span id="toastMsg">Saved!</span>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. BILINGUAL DICTIONARY (ENGLISH DEFAULT & AMHARIC)
+        // ==========================================
+        const i18n = {
+            en: {
+                appName: "Kaya Budgeting",
+                langBtn: "አማርኛ",
+                totalBalance: "Total Net Balance",
+                currency: "ETB",
+                monthlyIncome: "Monthly Income",
+                monthlyExpense: "Monthly Expense",
+                myAccounts: "My Accounts",
+                tapToFilter: "4 Wallets",
+                acc_cash: "Cash",
+                acc_telebirr: "Telebirr",
+                acc_cbebirr: "CBE Birr",
+                acc_bank: "Bank (CBE/Other)",
+                monthlyBudget: "Monthly Budget",
+                editBudget: "Edit",
+                spent: "Spent:",
+                limit: "Limit:",
+                remaining: "Remaining:",
+                overBudgetBy: "Over budget by:",
+                recentTransactions: "Recent Transactions",
+                seeAll: "See All",
+                noTransactions: "No transactions yet. Tap '+' below to start!",
+                setBudgetTitle: "Set Monthly Spending Limit",
+                setBudgetDesc: "Kaya will alert you when your spending reaches 80% of your budget.",
+                save: "Save",
+                expenseByCategory: "Category Budgets & Spending",
+                expenseByCategoryDesc: "Set category limits & track 80% alerts",
+                catLimitPlaceholder: "Limit",
+                noExpensesYet: "No expenses recorded yet",
+                dataManagement: "Data Management (Backup & Reset)",
+                exportCsv: "Export CSV",
+                resetData: "Reset Data",
+                allHistory: "All Transactions",
+                allAccounts: "All Accounts",
+                navHome: "Home",
+                navBudget: "Budget",
+                navHistory: "History",
+                addTransactionTitle: "New Transaction",
+                expense: "Expense",
+                income: "Income",
+                amountLabel: "Amount (ETB)",
+                accountLabel: "Select Account",
+                categoryLabel: "Category",
+                noteLabel: "Note (Optional)",
+                dateLabel: "Date",
+                saveTransaction: "Save Transaction",
+                warn80Title: "Budget Warning (80% Reached!)",
+                warn80Desc: "You have used over 80% of your monthly budget. Spend wisely!",
+                warn100Title: "Budget Exceeded! (100%+)",
+                warn100Desc: "Your expenses have exceeded your set monthly budget limit.",
+                catWarnBadge: "80%+ Alert",
+                confirmResetTitle: "Reset all app data?",
+                confirmResetDesc: "All your recorded transactions and balances will be cleared.",
+                cancel: "Cancel",
+                confirmYes: "Yes, Reset",
+                toastSaved: "Transaction saved!",
+                toastBudgetSaved: "Budget updated!",
+                toastDeleted: "Deleted",
+                toastExported: "CSV file downloaded!"
+            },
+            am: {
+                appName: "ካያ በጀቲንግ",
+                langBtn: "English",
+                totalBalance: "ጠቅላላ ቀሪ ሂሳብ",
+                currency: "ብር",
+                monthlyIncome: "የወሩ ገቢ",
+                monthlyExpense: "የወሩ ወጪ",
+                myAccounts: "የእኔ ሂሳቦች",
+                tapToFilter: "4 ዋና ሂሳቦች",
+                acc_cash: "ጥሬ ገንዘብ",
+                acc_telebirr: "ቴሌብር",
+                acc_cbebirr: "ሲቢኢ ብር",
+                acc_bank: "ባንክ (CBE/ሌላ)",
+                monthlyBudget: "ወርሃዊ በጀት",
+                editBudget: "አስተካክል",
+                spent: "የወጣ:",
+                limit: "በጀት:",
+                remaining: "ቀሪ በጀት:",
+                overBudgetBy: "ከበጀት በላይ የወጣ:",
+                recentTransactions: "የቅርብ ጊዜ እንቅስቃሴዎች",
+                seeAll: "ሁሉንም ይዩ",
+                noTransactions: "እስካሁን ምንም አልተመዘገበም። ከታች '+' በመጫን ይጀምሩ!",
+                setBudgetTitle: "ወርሃዊ የወጪ ገደብ ያውጡ",
+                setBudgetDesc: "ወጪዎ ከበጀትዎ 80% ሲደርስ ካያ ማስጠንቀቂያ ይልክልዎታል።",
+                save: "አስቀምጥ",
+                expenseByCategory: "ወጪ እና በጀት በየዘርፉ",
+                expenseByCategoryDesc: "ለእያንዳንዱ ምድብ በጀት ያውጡ (80% ማስጠንቀቂያ)",
+                catLimitPlaceholder: "ገደብ",
+                noExpensesYet: "ገና ምንም ወጪ አልተመዘገበም",
+                dataManagement: "መረጃ አያያዝ (Backup & Reset)",
+                exportCsv: "CSV አውርድ",
+                resetData: "መረጃ አጽዳ",
+                allHistory: "ሁሉም እንቅስቃሴዎች",
+                allAccounts: "ሁሉም ሂሳቦች",
+                navHome: "መነሻ",
+                navBudget: "በጀት",
+                navHistory: "ታሪክ",
+                addTransactionTitle: "አዲስ መዝግብ",
+                expense: "ወጪ (Expense)",
+                income: "ገቢ (Income)",
+                amountLabel: "መጠን (በብር)",
+                accountLabel: "ሂሳብ ይምረጡ",
+                categoryLabel: "ምድብ (Category)",
+                noteLabel: "ማስታወሻ (አማራጭ)",
+                dateLabel: "ቀን",
+                saveTransaction: "መዝግብ",
+                warn80Title: "የበጀት ማስጠንቀቂያ (80% ደርሰዋል!)",
+                warn80Desc: "ከወርሃዊ በጀትዎ 80% በላይ ተጠቅመዋል። ወጪዎን ይቆጣጠሩ!",
+                warn100Title: "በጀትዎ አልቋል! (100%+)",
+                warn100Desc: "ካወጡት ወርሃዊ በጀት በላይ ወጪ አድርገዋል።",
+                catWarnBadge: "80%+ ማስጠንቀቂያ",
+                confirmResetTitle: "ሁሉንም መረጃ ማጥፋት ይፈልጋሉ?",
+                confirmResetDesc: "የተመዘገቡ ወጪዎች እና ገቢዎች በሙሉ ይሰረዛሉ።",
+                cancel: "ተመለስ",
+                confirmYes: "አዎ፣ አጥፋ",
+                toastSaved: "በተሳካ ሁኔታ ተመዝግቧል!",
+                toastBudgetSaved: "ወርሃዊ በጀት ተስተካክሏል!",
+                toastDeleted: "መረጃው ተሰርዟል",
+                toastExported: "CSV ፋይል ወርዷል!"
+            }
+        };
+
+        const categories = {
+            expense: [
+                { id: 'food', am: 'ምግብ እና መጠጥ', en: 'Food & Drinks', icon: 'utensils', color: 'bg-orange-100 text-orange-600' },
+                { id: 'transport', am: 'ትራንስፖርት / ታክሲ', en: 'Transport / Taxi', icon: 'car', color: 'bg-blue-100 text-blue-600' },
+                { id: 'rent', am: 'የቤት ኪራይ', en: 'House Rent', icon: 'home', color: 'bg-purple-100 text-purple-600' },
+                { id: 'utilities', am: 'መብራት፣ ውሃ እና ኢንተርኔት', en: 'Utilities & Telecom', icon: 'zap', color: 'bg-yellow-100 text-yellow-700' },
+                { id: 'family', am: 'ቤተሰብ እና እርዳታ', en: 'Family & Support', icon: 'heart', color: 'bg-pink-100 text-pink-600' },
+                { id: 'shopping', am: 'ግብይት / አልባሳት', en: 'Shopping', icon: 'shopping-bag', color: 'bg-teal-100 text-teal-600' },
+                { id: 'other', am: 'ሌላ ወጪ', en: 'Other Expense', icon: 'more-horizontal', color: 'bg-slate-100 text-slate-600' }
+            ],
+            income: [
+                { id: 'salary', am: 'ደመወዝ', en: 'Salary', icon: 'briefcase', color: 'bg-emerald-100 text-emerald-700' },
+                { id: 'business', am: 'ንግድ / ተጨማሪ ገቢ', en: 'Business / Side Hustle', icon: 'trending-up', color: 'bg-cyan-100 text-cyan-700' },
+                { id: 'gift', am: 'ስጦታ / የተላከ ገንዘብ', en: 'Gift / Remittance', icon: 'gift', color: 'bg-amber-100 text-amber-700' },
+                { id: 'other_in', am: 'ሌላ ገቢ', en: 'Other Income', icon: 'plus-circle', color: 'bg-slate-100 text-slate-600' }
+            ]
+        };
+
+        // ==========================================
+        // 2. APP STATE & LOCAL STORAGE PERSISTENCE
+        // ==========================================
+        // Always opens in English ('en') on initial startup unless switched during session
+        let state = {
+            lang: 'en',
+            monthlyBudget: parseFloat(localStorage.getItem('kaya_budget')) || 15000,
+            categoryBudgets: JSON.parse(localStorage.getItem('kaya_cat_budgets')) || {
+                food: 5000,
+                transport: 2500,
+                rent: 6000,
+                utilities: 1500
+            },
+            transactions: JSON.parse(localStorage.getItem('kaya_transactions')) || [
+                { id: 1, type: 'income', amount: 18500, account: 'bank', category: 'salary', note: 'Monthly Salary / ደመወዝ', date: new Date().toISOString().split('T')[0] },
+                { id: 2, type: 'income', amount: 2500, account: 'telebirr', category: 'business', note: 'Telebirr Balance', date: new Date().toISOString().split('T')[0] },
+                { id: 3, type: 'expense', amount: 450, account: 'telebirr', category: 'food', note: 'Lunch / ምሳ', date: new Date().toISOString().split('T')[0] },
+                { id: 4, type: 'expense', amount: 120, account: 'cash', category: 'transport', note: 'Taxi / ታክሲ', date: new Date().toISOString().split('T')[0] }
+            ]
+        };
+
+        let currentTxType = 'expense';
+
+        function saveState() {
+            localStorage.setItem('kaya_budget', state.monthlyBudget.toString());
+            localStorage.setItem('kaya_cat_budgets', JSON.stringify(state.categoryBudgets));
+            localStorage.setItem('kaya_transactions', JSON.stringify(state.transactions));
+        }
+
+        // ==========================================
+        // 3. ETHIOPIAN CALENDAR HELPER
+        // ==========================================
+        function updateEthiopianDateLabel() {
+            const now = new Date();
+            const ethMonthsAm = ["መስከረም", "ጥቅምት", "ኅዳር", "ታኅሣሥ", "ጥር", "የካቲት", "መጋቢት", "ሚያዝያ", "ግንቦት", "ሰኔ", "ሐምሌ", "ነሐሴ", "ጳጉሜ"];
+            const ethMonthsEn = ["Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit", "Megabit", "Miazia", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"];
+            
+            const gMonth = now.getMonth();
+            const gDay = now.getDate();
+            const gYear = now.getFullYear();
+
+            const mapToEthMonth = [3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2];
+            let ethMonthIdx = mapToEthMonth[gMonth];
+            if (gDay < 10) {
+                ethMonthIdx = (ethMonthIdx + 11) % 12;
+            }
+            const ethYear = (gMonth > 8 || (gMonth === 8 && gDay >= 11)) ? gYear - 7 : gYear - 8;
+
+            const el = document.getElementById('ethiopianDateDisplay');
+            if (state.lang === 'am') {
+                el.textContent = `${ethMonthsAm[ethMonthIdx]} ${ethYear} ዓ.ም`;
+            } else {
+                el.textContent = `${ethMonthsEn[ethMonthIdx]} ${ethYear} E.C.`;
+            }
+        }
+
+        // ==========================================
+        // 4. LANGUAGE SWITCHING & UI TRANSLATION
+        // ==========================================
+        function toggleLanguage() {
+            state.lang = state.lang === 'en' ? 'am' : 'en';
+            renderAll();
+        }
+
+        function applyTranslations() {
+            const dict = i18n[state.lang];
+            document.getElementById('langToggleText').textContent = dict.langBtn;
+            document.documentElement.lang = state.lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+            updateEthiopianDateLabel();
+        }
+
+        // ==========================================
+        // 5. CALCULATIONS & RENDERING
+        // ==========================================
+        function formatMoney(amount) {
+            return Number(amount).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+
+        function renderAll() {
+            applyTranslations();
+            const dict = i18n[state.lang];
+
+            // 1. Calculate Account Balances & Monthly Totals
+            const accountBalances = { cash: 0, telebirr: 0, cbebirr: 0, bank: 0 };
+            let totalIncome = 0;
+            let totalExpense = 0;
+
+            state.transactions.forEach(tx => {
+                const amt = parseFloat(tx.amount) || 0;
+                if (tx.type === 'income') {
+                    accountBalances[tx.account] = (accountBalances[tx.account] || 0) + amt;
+                    totalIncome += amt;
+                } else {
+                    accountBalances[tx.account] = (accountBalances[tx.account] || 0) - amt;
+                    totalExpense += amt;
+                }
+            });
+
+            const netBalance = totalIncome - totalExpense;
+
+            // Update Header Numbers
+            document.getElementById('totalBalanceDisplay').textContent = formatMoney(netBalance);
+            document.getElementById('monthlyIncomeDisplay').textContent = `${formatMoney(totalIncome)} ${dict.currency}`;
+            document.getElementById('monthlyExpenseDisplay').textContent = `${formatMoney(totalExpense)} ${dict.currency}`;
+
+            // 2. Render 4 Ethiopian Wallet Cards
+            const accountsMeta = [
+                { key: 'telebirr', label: dict.acc_telebirr, color: 'border-sky-200 bg-sky-50/40', dot: 'bg-sky-500' },
+                { key: 'cash', label: dict.acc_cash, color: 'border-emerald-200 bg-emerald-50/40', dot: 'bg-emerald-500' },
+                { key: 'bank', label: dict.acc_bank, color: 'border-purple-200 bg-purple-50/40', dot: 'bg-purple-600' },
+                { key: 'cbebirr', label: dict.acc_cbebirr, color: 'border-amber-200 bg-amber-50/40', dot: 'bg-amber-500' }
+            ];
+
+            const accountsGrid = document.getElementById('accountsGrid');
+            accountsGrid.innerHTML = accountsMeta.map(acc => `
+                <div class="rounded-2xl p-3.5 border ${acc.color} bg-white shadow-2xs transition-transform active:scale-[0.98]">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold text-slate-700 truncate">${acc.label}</span>
+                        <span class="w-2.5 h-2.5 rounded-full ${acc.dot}"></span>
+                    </div>
+                    <p class="text-sm font-extrabold text-slate-900">${formatMoney(accountBalances[acc.key])} <span class="text-[10px] font-semibold text-slate-500">${dict.currency}</span></p>
+                </div>
+            `).join('');
+
+            // 3. Render Monthly Budget Progress & 80% Alert System
+            const budget = state.monthlyBudget;
+            const pct = budget > 0 ? Math.round((totalExpense / budget) * 100) : 0;
+            const clampedPct = Math.min(pct, 100);
+
+            document.getElementById('budgetSpentText').textContent = `${formatMoney(totalExpense)} ${dict.currency}`;
+            document.getElementById('budgetLimitText').textContent = `${formatMoney(budget)} ${dict.currency}`;
+            document.getElementById('budgetPercentageText').textContent = `${pct}%`;
+            document.getElementById('budgetInput').value = budget;
+
+            const bar = document.getElementById('budgetProgressBar');
+            bar.style.width = `${clampedPct}%`;
+
+            const alertContainer = document.getElementById('budgetAlertContainer');
+            const alertBox = document.getElementById('budgetAlertBox');
+            const alertTitle = document.getElementById('budgetAlertTitle');
+            const alertDesc = document.getElementById('budgetAlertDesc');
+
+            if (pct >= 100) {
+                bar.className = 'h-full bg-rose-600 rounded-full transition-all duration-500';
+                alertContainer.classList.remove('hidden');
+                alertBox.className = 'rounded-2xl p-3.5 border border-rose-300 bg-rose-50 text-rose-900 flex items-start gap-3 shadow-sm';
+                alertTitle.textContent = dict.warn100Title;
+                alertDesc.textContent = dict.warn100Desc;
+            } else if (pct >= 80) {
+                bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-500';
+                alertContainer.classList.remove('hidden');
+                alertBox.className = 'rounded-2xl p-3.5 border border-amber-300 bg-amber-50 text-amber-900 flex items-start gap-3 shadow-sm';
+                alertTitle.textContent = dict.warn80Title;
+                alertDesc.textContent = dict.warn80Desc;
+            } else {
+                bar.className = 'h-full bg-kaya-500 rounded-full transition-all duration-500';
+                alertContainer.classList.add('hidden');
+            }
+
+            const rem = budget - totalExpense;
+            const remEl = document.getElementById('budgetRemainingText');
+            if (rem >= 0) {
+                remEl.textContent = `${dict.remaining} ${formatMoney(rem)} ${dict.currency}`;
+                remEl.className = 'text-slate-500 font-medium';
+            } else {
+                remEl.textContent = `${dict.overBudgetBy} ${formatMoney(Math.abs(rem))} ${dict.currency}`;
+                remEl.className = 'text-rose-600 font-bold';
+            }
+
+            // 4. Render Transactions Lists (Recent & Full)
+            renderTransactionLists();
+
+            // 5. Render Category Budgets & Analytics
+            renderCategoryBreakdown();
+
+            // Re-initialize Lucide icons
+            lucide.createIcons();
+        }
+
+        function getCategoryInfo(type, catId) {
+            const list = categories[type] || [];
+            return list.find(c => c.id === catId) || { am: catId, en: catId, icon: 'circle', color: 'bg-slate-100 text-slate-600' };
+        }
+
+        function getAccountLabel(accKey) {
+            const dict = i18n[state.lang];
+            return dict[`acc_${accKey}`] || accKey;
+        }
+
+        function createTransactionCardHTML(tx, allowDelete = false) {
+            const dict = i18n[state.lang];
+            const cat = getCategoryInfo(tx.type, tx.category);
+            const catTitle = state.lang === 'am' ? cat.am : cat.en;
+            const isExpense = tx.type === 'expense';
+            const sign = isExpense ? '-' : '+';
+            const amtColor = isExpense ? 'text-rose-600' : 'text-emerald-600';
+
+            return `
+                <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 shadow-2xs flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl ${cat.color} flex items-center justify-center shrink-0">
+                            <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-bold text-xs text-slate-800 truncate">${catTitle}</p>
+                            <p class="text-[11px] text-slate-400 truncate">
+                                <span class="font-medium text-slate-500">${getAccountLabel(tx.account)}</span>
+                                ${tx.note ? ` • ${tx.note}` : ''}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="text-right">
+                            <p class="font-extrabold text-xs ${amtColor}">${sign}${formatMoney(tx.amount)} ${dict.currency}</p>
+                            <p class="text-[10px] text-slate-400">${tx.date}</p>
+                        </div>
+                        ${allowDelete ? `
+                            <button onclick="deleteTransaction(${tx.id})" class="p-1.5 text-slate-300 hover:text-rose-500 transition-colors" title="Delete">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTransactionLists() {
+            const dict = i18n[state.lang];
+            const sorted = [...state.transactions].sort((a, b) => b.id - a.id);
+
+            // Recent (Top 5)
+            const recentEl = document.getElementById('recentTransactionsList');
+            if (sorted.length === 0) {
+                recentEl.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-dashed border-slate-200">${dict.noTransactions}</div>`;
+            } else {
+                recentEl.innerHTML = sorted.slice(0, 5).map(tx => createTransactionCardHTML(tx, false)).join('');
+            }
+
+            // Full History with Account Filter
+            const filterVal = document.getElementById('accountFilterSelect').value;
+            const filtered = filterVal === 'all' ? sorted : sorted.filter(t => t.account === filterVal);
+            const fullEl = document.getElementById('fullHistoryList');
+
+            if (filtered.length === 0) {
+                fullEl.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-dashed border-slate-200">${dict.noTransactions}</div>`;
+            } else {
+                fullEl.innerHTML = filtered.map(tx => createTransactionCardHTML(tx, true)).join('');
+            }
+        }
+
+        function renderCategoryBreakdown() {
+            const dict = i18n[state.lang];
+            const container = document.getElementById('categoryBreakdownList');
+
+            const totalsByCat = {};
+            state.transactions.filter(t => t.type === 'expense').forEach(t => {
+                totalsByCat[t.category] = (totalsByCat[t.category] || 0) + parseFloat(t.amount);
+            });
+
+            container.innerHTML = categories.expense.map(cat => {
+                const label = state.lang === 'am' ? cat.am : cat.en;
+                const spent = totalsByCat[cat.id] || 0;
+                const catLimit = state.categoryBudgets[cat.id] || 0;
+                const pct = catLimit > 0 ? Math.round((spent / catLimit) * 100) : 0;
+                const barWidth = catLimit > 0 ? Math.min(pct, 100) : (spent > 0 ? 100 : 0);
+                
+                let barColor = 'bg-kaya-600';
+                let alertBadge = '';
+                if (catLimit > 0 && pct >= 100) {
+                    barColor = 'bg-rose-600';
+                    alertBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${pct}%!</span>`;
+                } else if (catLimit > 0 && pct >= 80) {
+                    barColor = 'bg-amber-500';
+                    alertBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${dict.catWarnBadge}</span>`;
+                }
+
+                return `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-7 h-7 rounded-lg ${cat.color} flex items-center justify-center shrink-0">
+                                    <i data-lucide="${cat.icon}" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <span class="font-bold text-xs text-slate-800 truncate">${label}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${alertBadge}
+                                <input type="number" min="0" value="${catLimit || ''}" placeholder="${dict.catLimitPlaceholder}" 
+                                    onchange="updateCategoryBudget('${cat.id}', this.value)"
+                                    class="w-20 text-right text-xs font-bold bg-white border border-slate-200 rounded-lg px-2 py-1 outline-none focus:border-kaya-500">
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-slate-500">
+                            <span>${dict.spent} <strong class="text-slate-800">${formatMoney(spent)} ${dict.currency}</strong></span>
+                            <span>${catLimit > 0 ? `${dict.limit} ${formatMoney(catLimit)} ${dict.currency}` : ''}</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200/70 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${barWidth}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateCategoryBudget(catId, val) {
+            const num = parseFloat(val);
+            if (!isNaN(num) && num >= 0) {
+                state.categoryBudgets[catId] = num;
+            } else {
+                delete state.categoryBudgets[catId];
+            }
+            saveState();
+            renderAll();
+            showToast(i18n[state.lang].toastBudgetSaved);
+        }
+
+        // ==========================================
+        // 6. INTERACTIONS & FORM HANDLING
+        // ==========================================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-kaya-600', 'font-bold');
+                btn.classList.add('text-slate-400', 'font-medium');
+            });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400', 'font-medium');
+                activeBtn.classList.add('text-kaya-600', 'font-bold');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setTxType(type) {
+            currentTxType = type;
+            const expBtn = document.getElementById('typeExpenseBtn');
+            const incBtn = document.getElementById('typeIncomeBtn');
+
+            if (type === 'expense') {
+                expBtn.className = 'py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm transition-all';
+                incBtn.className = 'py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+            } else {
+                incBtn.className = 'py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition-all';
+                expBtn.className = 'py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+            }
+            populateCategorySelect();
+        }
+
+        function populateCategorySelect() {
+            const select = document.getElementById('txCategory');
+            const list = categories[currentTxType];
+            select.innerHTML = list.map(c => `
+                <option value="${c.id}">${state.lang === 'am' ? c.am : c.en}</option>
+            `).join('');
+        }
+
+        function openAddModal() {
+            document.getElementById('txDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('txAmount').value = '';
+            document.getElementById('txNote').value = '';
+            setTxType('expense');
+            document.getElementById('addModal').classList.remove('hidden');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.add('hidden');
+        }
+
+        function handleAddTransaction(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('txAmount').value);
+            if (!amount || amount <= 0) return;
+
+            const account = document.querySelector('input[name="txAccount"]:checked').value;
+            const category = document.getElementById('txCategory').value;
+            const note = document.getElementById('txNote').value.trim();
+            const date = document.getElementById('txDate').value;
+
+            const newTx = {
+                id: Date.now(),
+                type: currentTxType,
+                amount,
+                account,
+                category,
+                note,
+                date
+            };
+
+            state.transactions.push(newTx);
+            saveState();
+            closeAddModal();
+            renderAll();
+            showToast(i18n[state.lang].toastSaved);
+        }
+
+        function deleteTransaction(id) {
+            state.transactions = state.transactions.filter(t => t.id !== id);
+            saveState();
+            renderAll();
+            showToast(i18n[state.lang].toastDeleted);
+        }
+
+        function saveBudgetLimit() {
+            const val = parseFloat(document.getElementById('budgetInput').value);
+            if (val && val > 0) {
+                state.monthlyBudget = val;
+                saveState();
+                renderAll();
+                showToast(i18n[state.lang].toastBudgetSaved);
+            }
+        }
+
+        function exportDataCSV() {
+            const headers = ['ID', 'Date', 'Type', 'Account', 'Category', 'Amount_ETB', 'Note'];
+            const rows = state.transactions.map(t => [
+                t.id,
+                t.date,
+                t.type,
+                t.account,
+                t.category,
+                t.amount,
+                `"${(t.note || '').replace(/"/g, '""')}"`
+            ]);
+
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `kaya_budgeting_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(i18n[state.lang].toastExported);
+        }
+
+        function openResetConfirm() {
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function executeResetData() {
+            state.transactions = [];
+            saveState();
+            closeConfirmModal();
+            renderAll();
+            showToast(i18n[state.lang].toastDeleted);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Initialize App on Load (Starts in English by default)
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+        });
+    </script>
+</body>
+</html>
