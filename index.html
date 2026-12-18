@@ -7,14 +7,14 @@
   <meta name="theme-color" content="#0a1f38" />
   <title>Admas University Bishoftu Campus Online Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
           },
           colors: {
             admas: {
@@ -114,7 +114,7 @@
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Bishoftu Campus Main Library is <strong class="text-white">OPEN TODAY (8:00 AM – 8:00 PM)</strong></span>
+        <span data-i18n-html="topAnnouncement">Bishoftu Campus Main Library is <strong class="text-white">OPEN TODAY (8:00 AM – 8:00 PM)</strong></span>
       </div>
       <div class="flex items-center gap-4 text-slate-300">
         <span>📞 0115-50-88-08/10</span>
@@ -171,10 +171,10 @@
           </svg>
         </div>
         <div class="truncate">
-          <h1 class="font-bold text-xs sm:text-base lg:text-lg text-slate-900 dark:text-white tracking-tight truncate">
+          <h1 data-i18n="siteTitle" class="font-bold text-xs sm:text-base lg:text-lg text-slate-900 dark:text-white tracking-tight truncate">
             Admas University Bishoftu Campus Online Library
           </h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate">
+          <p data-i18n="siteSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate">
             Academic Catalog • Live Circulation • Campus Library Portal
           </p>
         </div>
@@ -225,23 +225,23 @@
       <nav class="flex flex-col space-y-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
         <a href="#catalog-section" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition">
           <span>📚</span>
-          <span data-i18n="navCatalog">Catalog & 6 Courses</span>
+          <span data-i18n="mobileCatalog">Catalog & 6 Courses</span>
         </a>
         <button onclick="openSavedModal(); closeMobileMenu();" class="text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between transition">
-          <span class="flex items-center gap-2.5"><span>❤️</span><span>Saved Books</span></span>
+          <span class="flex items-center gap-2.5"><span>❤️</span><span data-i18n="mobileSaved">Saved Books</span></span>
           <span id="mobile-saved-badge" class="bg-rose-100 text-rose-600 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
         <a href="#borrow-section" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition">
           <span>📝</span>
-          <span data-i18n="navBorrow">Borrowing Request Form</span>
+          <span data-i18n="mobileBorrow">Borrowing Request Form</span>
         </a>
         <a href="#contact-section" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition">
           <span>✉️</span>
-          <span data-i18n="navMessage">Your Message & Contact</span>
+          <span data-i18n="mobileMessage">Your Message & Contact</span>
         </a>
         <a href="#library-info" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition">
           <span>ℹ️</span>
-          <span data-i18n="navInfo">Library Information</span>
+          <span data-i18n="mobileInfo">Library Information</span>
         </a>
       </nav>
     </div>
@@ -256,14 +256,14 @@
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 bg-slate-950/55 backdrop-blur-md border border-sky-400/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-200">
           <span>●</span>
-          <span>Admas University Bishoftu Campus</span>
+          <span data-i18n="heroBadge">Admas University Bishoftu Campus</span>
         </div>
 
-        <h2 class="hero-text-shadow text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+        <h2 data-i18n-html="heroHeading" class="hero-text-shadow text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
           Admas University Bishoftu Campus <span class="text-amber-400">Online Library</span>
         </h2>
 
-        <p class="hero-text-shadow text-slate-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+        <p data-i18n="heroDesc" class="hero-text-shadow text-slate-100 text-sm sm:text-base max-w-2xl leading-relaxed">
           Browse textbooks across six academic programs, search by title, author, course, or ISBN, inspect shelf locations, track live copy availability, and submit borrowing requests directly.
         </p>
 
@@ -274,11 +274,12 @@
               type="text" 
               id="hero-search-input"
               onkeyup="syncSearch(this.value)"
+              data-i18n-placeholder="searchPlaceholder"
               placeholder="Search by title, author, course, or ISBN..." 
               class="w-full py-2.5 text-slate-800 placeholder:text-slate-400 text-sm focus:outline-none bg-transparent"
             />
           </div>
-          <a href="#catalog-section" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm px-6 py-3 rounded-xl text-center transition shadow-sm">
+          <a href="#catalog-section" data-i18n="browseCatalog" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm px-6 py-3 rounded-xl text-center transition shadow-sm">
             Browse Catalog
           </a>
         </div>
@@ -286,27 +287,27 @@
 
       <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
         <div class="bg-slate-950/50 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5 hover:bg-slate-950/65 transition">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-200">Catalog Titles</p>
+          <p data-i18n="statTitlesLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-200">Catalog Titles</p>
           <p id="stat-titles" class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5">12</p>
-          <p class="text-xs text-sky-300 mt-1">6 Courses</p>
+          <p data-i18n="statCoursesSub" class="text-xs text-sky-300 mt-1">6 Courses</p>
         </div>
 
         <div class="bg-slate-950/50 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5 hover:bg-slate-950/65 transition">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-200">Available Copies</p>
+          <p data-i18n="statAvailableLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-200">Available Copies</p>
           <p id="stat-available" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1.5">36</p>
-          <p class="text-xs text-slate-200 mt-1">Live count</p>
+          <p data-i18n="statLiveSub" class="text-xs text-slate-200 mt-1">Live count</p>
         </div>
 
         <div onclick="openMyRequests()" class="bg-slate-950/50 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5 hover:bg-slate-950/65 transition cursor-pointer">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-200">Checked Out</p>
+          <p data-i18n="statCheckedOutLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-200">Checked Out</p>
           <p id="stat-checked-out" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1.5">0</p>
-          <p class="text-xs text-sky-300 mt-1">View My Requests →</p>
+          <p data-i18n="statViewRequests" class="text-xs text-sky-300 mt-1">View My Requests →</p>
         </div>
 
         <div class="bg-slate-950/50 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5 hover:bg-slate-950/65 transition">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-200">Campus Hours</p>
+          <p data-i18n="statHoursLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-200">Campus Hours</p>
           <p class="text-lg sm:text-2xl font-extrabold text-white mt-2">8AM – 8PM</p>
-          <p class="text-xs text-slate-200 mt-1">Mon – Sat • Bishoftu</p>
+          <p data-i18n="statHoursSub" class="text-xs text-slate-200 mt-1">Mon – Sat • Bishoftu</p>
         </div>
       </div>
     </div>
@@ -316,13 +317,13 @@
   <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div>
-        <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">Academic Courses</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Book Categories & Catalog</h2>
+        <span data-i18n="catalogEyebrow" class="text-[11px] font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">Academic Courses</span>
+        <h2 data-i18n="catalogHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Book Categories & Catalog</h2>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="openSavedModal()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm hover:border-rose-300 transition flex items-center gap-1.5 cursor-pointer">
           <span class="text-rose-500">♥</span>
-          <span>Saved</span>
+          <span data-i18n="savedLabel">Saved</span>
           <span id="catalog-saved-count" class="bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 px-1.5 py-0.5 rounded-md font-bold">0</span>
         </button>
         <span id="book-count-badge" class="self-start sm:self-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 shadow-sm">
@@ -340,48 +341,50 @@
     <div id="borrow-card" class="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md overflow-hidden grid lg:grid-cols-12">
       <div class="lg:col-span-5 bg-[#0a1f38] text-white p-6 sm:p-9 flex flex-col justify-between">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">Student Circulation Desk</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">Online Book Borrowing Request</h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
+          <span data-i18n="borrowEyebrow" class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">Student Circulation Desk</span>
+          <h2 data-i18n="borrowHeading" class="text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">Online Book Borrowing Request</h2>
+          <p data-i18n="borrowDesc" class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
             Reserve your required textbooks online before visiting the Bishoftu Campus Library counter. Submitting updates available copies immediately and notifies the library email.
           </p>
 
           <div class="mt-6 bg-white/10 border border-white/15 rounded-2xl p-4 space-y-2.5 text-xs text-slate-200">
-            <p class="font-bold text-amber-300 flex items-center gap-1.5">📌 Bishoftu Campus Borrowing Policy</p>
-            <p>✓ <strong>Valid ID:</strong> Present your Admas University Student ID upon pickup.</p>
-            <p>✓ <strong>Loan Period:</strong> Standard borrowing duration is <strong>14 days</strong>.</p>
-            <p>✓ <strong>Live Stock:</strong> Books automatically mark <strong>Checked Out</strong> at 0 copies.</p>
+            <p data-i18n="policyTitle" class="font-bold text-amber-300 flex items-center gap-1.5">📌 Bishoftu Campus Borrowing Policy</p>
+            <p data-i18n-html="policyId">✓ <strong>Valid ID:</strong> Present your Admas University Student ID upon pickup.</p>
+            <p data-i18n-html="policyLoan">✓ <strong>Loan Period:</strong> Standard borrowing duration is <strong>14 days</strong>.</p>
+            <p data-i18n-html="policyStock">✓ <strong>Live Stock:</strong> Books automatically mark <strong>Checked Out</strong> at 0 copies.</p>
           </div>
         </div>
 
         <button onclick="openMyRequests()" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-amber-300 transition flex items-center justify-between cursor-pointer">
-          <span>View Your Active Requests</span>
+          <span data-i18n="viewActiveRequests">View Your Active Requests</span>
           <span id="card-borrowed-badge" class="bg-amber-400 text-slate-950 font-extrabold px-2 py-0.5 rounded-full">0</span>
         </button>
       </div>
 
       <div class="lg:col-span-7 p-6 sm:p-9">
-        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Borrowing Request Form</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-6">All fields marked with * are required.</p>
+        <h3 data-i18n="borrowFormTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">Borrowing Request Form</h3>
+        <p data-i18n="requiredNote" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-6">All fields marked with * are required.</p>
 
         <form id="borrow-form" onsubmit="handleBorrowSubmit(event)" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">STUDENT NAME *</label>
+              <label data-i18n="labelStudentName" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">STUDENT NAME *</label>
               <input 
                 type="text" 
                 id="borrow-name" 
                 required 
+                data-i18n-placeholder="placeholderStudentName"
                 placeholder="e.g., Abel Aweke" 
                 class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white dark:focus:bg-slate-800 transition"
               >
             </div>
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">STUDENT ID *</label>
+              <label data-i18n="labelStudentId" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">STUDENT ID *</label>
               <input 
                 type="text" 
                 id="borrow-id" 
                 required 
+                data-i18n-placeholder="placeholderStudentId"
                 placeholder="e.g., 0034/25" 
                 class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white dark:focus:bg-slate-800 transition"
               >
@@ -390,17 +393,18 @@
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">STUDENT EMAIL *</label>
+              <label data-i18n="labelStudentEmail" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">STUDENT EMAIL *</label>
               <input 
                 type="email" 
                 id="borrow-email" 
                 required 
+                data-i18n-placeholder="placeholderStudentEmail"
                 placeholder="student@example.com" 
                 class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white dark:focus:bg-slate-800 transition"
               >
             </div>
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">COURSE *</label>
+              <label data-i18n="labelCourse" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">COURSE *</label>
               <select 
                 id="borrow-course" 
                 required 
@@ -418,7 +422,7 @@
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">SELECT BOOK *</label>
+            <label data-i18n="labelSelectBook" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">SELECT BOOK *</label>
             <select 
               id="borrow-book-select" 
               required 
@@ -428,7 +432,7 @@
             </select>
           </div>
 
-          <button id="borrow-submit-btn" type="submit" class="w-full bg-slate-950 dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 text-white font-bold text-sm py-3.5 rounded-xl shadow-sm transition cursor-pointer mt-2">
+          <button id="borrow-submit-btn" data-i18n="submitBorrowBtn" type="submit" class="w-full bg-slate-950 dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 text-white font-bold text-sm py-3.5 rounded-xl shadow-sm transition cursor-pointer mt-2">
             Submit Borrowing Request
           </button>
         </form>
@@ -441,9 +445,9 @@
     <div id="contact-card" class="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md overflow-hidden grid lg:grid-cols-12">
       <div class="lg:col-span-5 bg-slate-100 dark:bg-slate-800/60 p-6 sm:p-9 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">Contact & Inquiries</span>
-          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">Your Message</h2>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+          <span data-i18n="contactEyebrow" class="text-[11px] font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">Contact & Inquiries</span>
+          <h2 data-i18n="contactHeading" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">Your Message</h2>
+          <p data-i18n="contactDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
             Have a question about book availability, reference materials, or library support at Admas University Bishoftu Campus? Send us a direct message.
           </p>
 
@@ -451,21 +455,21 @@
             <div class="flex items-center gap-3 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
               <span>📍</span>
               <div>
-                <p class="font-bold text-slate-900 dark:text-white">Campus Location</p>
-                <p class="text-slate-500">Admas University, Bishoftu Campus</p>
+                <p data-i18n="campusLocationLabel" class="font-bold text-slate-900 dark:text-white">Campus Location</p>
+                <p data-i18n="campusLocationVal" class="text-slate-500">Admas University, Bishoftu Campus</p>
               </div>
             </div>
             <div class="flex items-center gap-3 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
               <span>📞</span>
               <div>
-                <p class="font-bold text-slate-900 dark:text-white">Library Desk Phone</p>
+                <p data-i18n="phoneLabel" class="font-bold text-slate-900 dark:text-white">Library Desk Phone</p>
                 <p class="text-slate-500">0115-50-88-08/10</p>
               </div>
             </div>
             <div class="flex items-center gap-3 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
               <span>✉️</span>
               <div>
-                <p class="font-bold text-slate-900 dark:text-white">Official Email</p>
+                <p data-i18n="emailLabel" class="font-bold text-slate-900 dark:text-white">Official Email</p>
                 <p class="text-sky-600 dark:text-sky-400 break-all">info@admasuniversity.edu.et</p>
               </div>
             </div>
@@ -474,25 +478,27 @@
       </div>
 
       <div class="lg:col-span-7 p-6 sm:p-9">
-        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Send a Direct Inquiry</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-6">We usually respond during library working hours (8:00 AM – 8:00 PM).</p>
+        <h3 data-i18n="inquiryTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">Send a Direct Inquiry</h3>
+        <p data-i18n="inquirySub" class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-6">We usually respond during library working hours (8:00 AM – 8:00 PM).</p>
 
         <form id="message-form" onsubmit="handleMessageSubmit(event)" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">YOUR NAME *</label>
+              <label data-i18n="labelYourName" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">YOUR NAME *</label>
               <input 
                 type="text" 
                 required 
+                data-i18n-placeholder="placeholderYourName"
                 placeholder="Your full name" 
                 class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white dark:focus:bg-slate-800 transition"
               >
             </div>
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">YOUR EMAIL *</label>
+              <label data-i18n="labelYourEmail" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">YOUR EMAIL *</label>
               <input 
                 type="email" 
                 required 
+                data-i18n-placeholder="placeholderYourEmail"
                 placeholder="you@example.com" 
                 class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white dark:focus:bg-slate-800 transition"
               >
@@ -500,26 +506,28 @@
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">SUBJECT *</label>
+            <label data-i18n="labelSubject" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">SUBJECT *</label>
             <input 
               type="text" 
               required 
+              data-i18n-placeholder="placeholderSubject"
               placeholder="e.g., Book Availability or Library Support" 
               class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white dark:focus:bg-slate-800 transition"
             >
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">YOUR MESSAGE *</label>
+            <label data-i18n="labelMessage" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">YOUR MESSAGE *</label>
             <textarea 
               rows="4" 
               required 
+              data-i18n-placeholder="placeholderMessage"
               placeholder="Write Your Message..." 
               class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white dark:focus:bg-slate-800 transition"
             ></textarea>
           </div>
 
-          <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm py-3.5 rounded-xl shadow-sm transition cursor-pointer mt-2">
+          <button data-i18n="sendMessageBtn" type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm py-3.5 rounded-xl shadow-sm transition cursor-pointer mt-2">
             Send Your Message
           </button>
         </form>
@@ -530,45 +538,45 @@
   <!-- 4. Library Information Section at the Bottom -->
   <section id="library-info" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-6 border-t border-slate-200 dark:border-slate-800">
     <div class="mb-6">
-      <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">Library Information</span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Admas University Bishoftu Campus Library</h2>
-      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+      <span data-i18n="infoEyebrow" class="text-[11px] font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">Library Information</span>
+      <h2 data-i18n="infoHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Admas University Bishoftu Campus Library</h2>
+      <p data-i18n-html="infoDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
         Online library portal for <strong class="text-slate-900 dark:text-white">Admas University Bishoftu Campus</strong>, supporting students across six academic programs.
       </p>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-        <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-4">🕒 Library Hours</h3>
+        <h3 data-i18n="hoursCardTitle" class="font-bold text-slate-900 dark:text-white text-sm mb-4">🕒 Library Hours</h3>
         <div class="space-y-2.5 text-xs">
-          <div class="flex justify-between"><span class="text-slate-500">Monday – Friday:</span><strong class="text-slate-800 dark:text-slate-200">8:00 AM – 8:00 PM</strong></div>
-          <div class="flex justify-between"><span class="text-slate-500">Saturday:</span><strong class="text-slate-800 dark:text-slate-200">8:30 AM – 5:30 PM</strong></div>
-          <div class="flex justify-between"><span class="text-slate-500">Sunday:</span><strong class="text-rose-500">Closed</strong></div>
+          <div class="flex justify-between"><span data-i18n="monFri" class="text-slate-500">Monday – Friday:</span><strong class="text-slate-800 dark:text-slate-200">8:00 AM – 8:00 PM</strong></div>
+          <div class="flex justify-between"><span data-i18n="sat" class="text-slate-500">Saturday:</span><strong class="text-slate-800 dark:text-slate-200">8:30 AM – 5:30 PM</strong></div>
+          <div class="flex justify-between"><span data-i18n="sun" class="text-slate-500">Sunday:</span><strong data-i18n="closed" class="text-rose-500">Closed</strong></div>
         </div>
       </div>
 
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-        <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-4">📋 Borrowing Rules</h3>
+        <h3 data-i18n="rulesCardTitle" class="font-bold text-slate-900 dark:text-white text-sm mb-4">📋 Borrowing Rules</h3>
         <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 list-disc pl-4 leading-relaxed">
-          <li>Valid Bishoftu Campus ID required.</li>
-          <li>Standard borrowing loan period is <strong>14 days</strong>.</li>
-          <li>Copies decrement live; 0 copies displays <strong>Checked Out</strong>.</li>
+          <li data-i18n="rule1">Valid Bishoftu Campus ID required.</li>
+          <li data-i18n-html="rule2">Standard borrowing loan period is <strong>14 days</strong>.</li>
+          <li data-i18n-html="rule3">Copies decrement live; 0 copies displays <strong>Checked Out</strong>.</li>
         </ul>
       </div>
 
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-        <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-4">🎓 Academic Courses</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <h3 data-i18n="coursesCardTitle" class="font-bold text-slate-900 dark:text-white text-sm mb-4">🎓 Academic Courses</h3>
+        <p data-i18n="coursesCardList" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
           Computer Science, Business Management, Marketing Management, Accounting and Finance, Hotel and Tourism Management, and HNS and Database Administration.
         </p>
       </div>
 
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
-        <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-4">📍 Contact Information</h3>
+        <h3 data-i18n="contactCardTitle" class="font-bold text-slate-900 dark:text-white text-sm mb-4">📍 Contact Information</h3>
         <div class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
-          <p><strong class="text-slate-800 dark:text-slate-200">Campus:</strong> Admas University, Bishoftu</p>
-          <p><strong class="text-slate-800 dark:text-slate-200">Phone:</strong> 0115-50-88-08/10</p>
-          <p><strong class="text-slate-800 dark:text-slate-200">Email:</strong> <span class="text-sky-600 dark:text-sky-400 underline break-all">info@admasuniversity.edu.et</span></p>
+          <p><strong data-i18n="campusShort" class="text-slate-800 dark:text-slate-200">Campus:</strong> <span data-i18n="campusVal">Admas University, Bishoftu</span></p>
+          <p><strong data-i18n="phoneShort" class="text-slate-800 dark:text-slate-200">Phone:</strong> 0115-50-88-08/10</p>
+          <p><strong data-i18n="emailShort" class="text-slate-800 dark:text-slate-200">Email:</strong> <span class="text-sky-600 dark:text-sky-400 underline break-all">info@admasuniversity.edu.et</span></p>
         </div>
       </div>
     </div>
@@ -606,16 +614,16 @@
           </svg>
         </div>
         <div>
-          <p class="font-bold text-white text-sm">
+          <p data-i18n-html="footerTitle" class="font-bold text-white text-sm">
             Admas University Bishoftu Campus <span class="text-amber-400">Online Library</span>
           </p>
-          <p class="text-xs text-slate-400">Bishoftu Campus • Online Library</p>
+          <p data-i18n="footerSub" class="text-xs text-slate-400">Bishoftu Campus • Online Library</p>
         </div>
       </div>
 
       <div class="text-center sm:text-right text-xs space-y-1">
-        <p class="text-slate-400">© 2026 Admas University Bishoftu Campus Online Library</p>
-        <p>Designed and developed by <strong class="text-amber-400">Group 4 Members</strong></p>
+        <p data-i18n="footerCopyright" class="text-slate-400">© 2026 Admas University Bishoftu Campus Online Library</p>
+        <p data-i18n-html="footerCredit">Designed and developed by <strong class="text-amber-400">Group 4 Members</strong></p>
       </div>
     </div>
   </footer>
@@ -624,24 +632,24 @@
   <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-2 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
     <a href="#home-section" class="flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 px-2">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-      <span>Home</span>
+      <span data-i18n="bottomHome">Home</span>
     </a>
     <a href="#catalog-section" class="flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 px-2">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25C10.5 5 8.5 4.5 6 4.5c-1.5 0-2.5.3-3 .6v13.2c.5-.3 1.5-.6 3-.6 2.5 0 4.5.5 6 1.75m0-13.2c1.5-1.25 3.5-1.75 6-1.75 1.5 0 2.5.3 3 .6v13.2c-.5-.3-1.5-.6-3-.6-2.5 0-4.5.5-6 1.75m0-13.2v13.2"/></svg>
-      <span>Catalog</span>
+      <span data-i18n="navCatalog">Catalog</span>
     </a>
     <button onclick="openSavedModal()" class="relative flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-rose-500 px-2 cursor-pointer">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
       <span id="bottom-saved-dot" class="hidden absolute top-0 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
-      <span>Saved</span>
+      <span data-i18n="savedLabel">Saved</span>
     </button>
     <a href="#borrow-section" class="flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 px-2">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9h6m-6 4h4"/></svg>
-      <span>Borrow</span>
+      <span data-i18n="borrowPill">Borrow</span>
     </a>
     <a href="#contact-section" class="flex flex-col items-center gap-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 px-2">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg>
-      <span>Message</span>
+      <span data-i18n="bottomMessage">Message</span>
     </a>
   </nav>
 
@@ -658,15 +666,15 @@
         </svg>
       </div>
       <div class="min-w-0 flex-1">
-        <h4 class="font-bold text-sm text-slate-900 dark:text-white">Install Admas Library app</h4>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Add it to your home screen for quick access.</p>
+        <h4 data-i18n="installTitle" class="font-bold text-sm text-slate-900 dark:text-white">Install Admas Library app</h4>
+        <p data-i18n="installSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Add it to your home screen for quick access.</p>
       </div>
     </div>
     <div class="grid grid-cols-3 gap-2 mt-3.5">
-      <button onclick="installAppAction()" class="col-span-2 bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs py-2.5 rounded-full transition cursor-pointer">
+      <button onclick="installAppAction()" data-i18n="installBtn" class="col-span-2 bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs py-2.5 rounded-full transition cursor-pointer">
         Install app
       </button>
-      <button onclick="dismissInstallBanner()" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs py-2.5 rounded-full transition cursor-pointer">
+      <button onclick="dismissInstallBanner()" data-i18n="notNowBtn" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs py-2.5 rounded-full transition cursor-pointer">
         Not now
       </button>
     </div>
@@ -677,14 +685,14 @@
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-2xl relative max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-rose-500">Your Reading List</span>
-          <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">❤️ Saved Books</h3>
+          <span data-i18n="savedModalEyebrow" class="text-[11px] font-extrabold uppercase tracking-widest text-rose-500">Your Reading List</span>
+          <h3 data-i18n="savedModalTitle" class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">❤️ Saved Books</h3>
         </div>
         <button onclick="closeSavedModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">✕</button>
       </div>
       <div id="saved-books-list" class="py-5 overflow-y-auto space-y-3 flex-1"></div>
       <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
-        <button onclick="closeSavedModal()" class="px-5 py-2.5 rounded-xl bg-slate-950 dark:bg-sky-600 text-white text-xs font-bold cursor-pointer">Close</button>
+        <button onclick="closeSavedModal()" data-i18n="closeBtn" class="px-5 py-2.5 rounded-xl bg-slate-950 dark:bg-sky-600 text-white text-xs font-bold cursor-pointer">Close</button>
       </div>
     </div>
   </div>
@@ -694,15 +702,15 @@
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-2xl relative max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">Circulation History</span>
-          <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">📌 My Borrowing Requests</h3>
+          <span data-i18n="reqModalEyebrow" class="text-[11px] font-extrabold uppercase tracking-widest text-sky-600 dark:text-sky-400">Circulation History</span>
+          <h3 data-i18n="reqModalTitle" class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">📌 My Borrowing Requests</h3>
         </div>
         <button onclick="closeMyRequests()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer">✕</button>
       </div>
       <div id="my-requests-list" class="py-5 overflow-y-auto space-y-3 flex-1"></div>
       <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
-        <span class="text-xs text-slate-500">Standard loan period: 14 days</span>
-        <button onclick="closeMyRequests()" class="px-5 py-2.5 rounded-xl bg-slate-950 dark:bg-sky-600 text-white text-xs font-bold cursor-pointer">Close</button>
+        <span data-i18n="loanFooterNote" class="text-xs text-slate-500">Standard loan period: 14 days</span>
+        <button onclick="closeMyRequests()" data-i18n="closeBtn" class="px-5 py-2.5 rounded-xl bg-slate-950 dark:bg-sky-600 text-white text-xs font-bold cursor-pointer">Close</button>
       </div>
     </div>
   </div>
@@ -726,12 +734,12 @@
       <div class="p-6">
         <p id="modal-author" class="text-xs text-slate-500"></p>
         <div class="grid grid-cols-2 gap-3 my-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 text-xs">
-          <div><span class="text-slate-400 block">Shelf Location</span><strong id="modal-shelf" class="text-slate-800 dark:text-slate-200"></strong></div>
-          <div><span class="text-slate-400 block">ISBN Number</span><strong id="modal-isbn" class="text-slate-800 dark:text-slate-200"></strong></div>
+          <div><span data-i18n="modalShelfLabel" class="text-slate-400 block">Shelf Location</span><strong id="modal-shelf" class="text-slate-800 dark:text-slate-200"></strong></div>
+          <div><span data-i18n="modalIsbnLabel" class="text-slate-400 block">ISBN Number</span><strong id="modal-isbn" class="text-slate-800 dark:text-slate-200"></strong></div>
         </div>
         <p id="modal-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6"></p>
         <div class="flex gap-3">
-          <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold cursor-pointer">Close</button>
+          <button onclick="closeModal()" data-i18n="closeBtn" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold cursor-pointer">Close</button>
           <button id="modal-borrow-btn" class="flex-1 py-2.5 rounded-xl bg-slate-950 dark:bg-sky-600 text-white text-xs sm:text-sm font-bold cursor-pointer">Borrow Book</button>
         </div>
       </div>
@@ -970,38 +978,361 @@
     let myRequests = [];
     let savedBookIds = JSON.parse(localStorage.getItem("admasSavedBooks") || "[]");
     let currentLang = "en";
+    let currentDetailsBookId = null;
     let deferredPrompt = null;
+
+    const categoryAmMap = {
+      "Computer Science": "ኮምፒውተር ሳይንስ",
+      "Business Management": "ቢዝነስ ማኔጅመንት",
+      "Marketing Management": "ማርኬቲንግ ማኔጅመንት",
+      "Accounting and Finance": "አካውንቲንግ እና ፋይናንስ",
+      "Hotel and Tourism Management": "ሆቴል እና ቱሪዝም ማኔጅመንት",
+      "HNS and Database Administration": "HNS እና ዳታቤዝ አስተዳደር"
+    };
 
     const i18n = {
       en: {
+        docTitle: "Admas University Bishoftu Campus Online Library",
+        topAnnouncement: 'Bishoftu Campus Main Library is <strong class="text-white">OPEN TODAY (8:00 AM – 8:00 PM)</strong>',
+        siteTitle: "Admas University Bishoftu Campus Online Library",
+        siteSubtitle: "Academic Catalog • Live Circulation • Campus Library Portal",
         navCatalog: "Catalog",
         navInfo: "Library Info",
         navBorrow: "Borrow Book",
         navMessage: "Your Message",
+        mobileCatalog: "Catalog & 6 Courses",
+        mobileSaved: "Saved Books",
+        mobileBorrow: "Borrowing Request Form",
+        mobileMessage: "Your Message & Contact",
+        mobileInfo: "Library Information",
         searchBtn: "Search",
         borrowPill: "Borrow",
-        langSwitch: "አማ"
+        langSwitch: "አማ",
+        heroBadge: "Admas University Bishoftu Campus",
+        heroHeading: 'Admas University Bishoftu Campus <span class="text-amber-400">Online Library</span>',
+        heroDesc: "Browse textbooks across six academic programs, search by title, author, course, or ISBN, inspect shelf locations, track live copy availability, and submit borrowing requests directly.",
+        searchPlaceholder: "Search by title, author, course, or ISBN...",
+        browseCatalog: "Browse Catalog",
+        statTitlesLabel: "Catalog Titles",
+        statCoursesSub: "6 Courses",
+        statAvailableLabel: "Available Copies",
+        statLiveSub: "Live count",
+        statCheckedOutLabel: "Checked Out",
+        statViewRequests: "View My Requests →",
+        statHoursLabel: "Campus Hours",
+        statHoursSub: "Mon – Sat • Bishoftu",
+        catalogEyebrow: "Academic Courses",
+        catalogHeading: "Book Categories & Catalog",
+        savedLabel: "Saved",
+        allCoursesLabel: "All Courses (6)",
+        showingBooks: (shown, total) => `Showing ${shown} of ${total} books`,
+        noMatchingBooks: "No matching books found.",
+        recentBadge: "RECENT",
+        removeFromSaved: "Remove from saved",
+        saveBook: "Save book",
+        shelfLabel: "Shelf:",
+        checkedOut: "Checked Out",
+        availableCopies: (avail, total) => `${avail} of ${total} Available`,
+        detailsBtn: "Details",
+        borrowBookBtn: "Borrow Book",
+        byPrefix: "By",
+        borrowEyebrow: "Student Circulation Desk",
+        borrowHeading: "Online Book Borrowing Request",
+        borrowDesc: "Reserve your required textbooks online before visiting the Bishoftu Campus Library counter. Submitting updates available copies immediately and notifies the library email.",
+        policyTitle: "📌 Bishoftu Campus Borrowing Policy",
+        policyId: "✓ <strong>Valid ID:</strong> Present your Admas University Student ID upon pickup.",
+        policyLoan: "✓ <strong>Loan Period:</strong> Standard borrowing duration is <strong>14 days</strong>.",
+        policyStock: "✓ <strong>Live Stock:</strong> Books automatically mark <strong>Checked Out</strong> at 0 copies.",
+        viewActiveRequests: "View Your Active Requests",
+        borrowFormTitle: "Borrowing Request Form",
+        requiredNote: "All fields marked with * are required.",
+        labelStudentName: "STUDENT NAME *",
+        placeholderStudentName: "e.g., Abel Aweke",
+        labelStudentId: "STUDENT ID *",
+        placeholderStudentId: "e.g., 0034/25",
+        labelStudentEmail: "STUDENT EMAIL *",
+        placeholderStudentEmail: "student@example.com",
+        labelCourse: "COURSE *",
+        chooseCourse: "Choose course...",
+        labelSelectBook: "SELECT BOOK *",
+        chooseBook: "Choose a book...",
+        availableShort: "available",
+        submitBorrowBtn: "Submit Borrowing Request",
+        submittingBorrowBtn: "Submitting & Sending Email...",
+        contactEyebrow: "Contact & Inquiries",
+        contactHeading: "Your Message",
+        contactDesc: "Have a question about book availability, reference materials, or library support at Admas University Bishoftu Campus? Send us a direct message.",
+        campusLocationLabel: "Campus Location",
+        campusLocationVal: "Admas University, Bishoftu Campus",
+        phoneLabel: "Library Desk Phone",
+        emailLabel: "Official Email",
+        inquiryTitle: "Send a Direct Inquiry",
+        inquirySub: "We usually respond during library working hours (8:00 AM – 8:00 PM).",
+        labelYourName: "YOUR NAME *",
+        placeholderYourName: "Your full name",
+        labelYourEmail: "YOUR EMAIL *",
+        placeholderYourEmail: "you@example.com",
+        labelSubject: "SUBJECT *",
+        placeholderSubject: "e.g., Book Availability or Library Support",
+        labelMessage: "YOUR MESSAGE *",
+        placeholderMessage: "Write Your Message...",
+        sendMessageBtn: "Send Your Message",
+        infoEyebrow: "Library Information",
+        infoHeading: "Admas University Bishoftu Campus Library",
+        infoDesc: 'Online library portal for <strong class="text-slate-900 dark:text-white">Admas University Bishoftu Campus</strong>, supporting students across six academic programs.',
+        hoursCardTitle: "🕒 Library Hours",
+        monFri: "Monday – Friday:",
+        sat: "Saturday:",
+        sun: "Sunday:",
+        closed: "Closed",
+        rulesCardTitle: "📋 Borrowing Rules",
+        rule1: "Valid Bishoftu Campus ID required.",
+        rule2: "Standard borrowing loan period is <strong>14 days</strong>.",
+        rule3: "Copies decrement live; 0 copies displays <strong>Checked Out</strong>.",
+        coursesCardTitle: "🎓 Academic Courses",
+        coursesCardList: "Computer Science, Business Management, Marketing Management, Accounting and Finance, Hotel and Tourism Management, and HNS and Database Administration.",
+        contactCardTitle: "📍 Contact Information",
+        campusShort: "Campus:",
+        campusVal: "Admas University, Bishoftu",
+        phoneShort: "Phone:",
+        emailShort: "Email:",
+        footerTitle: 'Admas University Bishoftu Campus <span class="text-amber-400">Online Library</span>',
+        footerSub: "Bishoftu Campus • Online Library",
+        footerCopyright: "© 2026 Admas University Bishoftu Campus Online Library",
+        footerCredit: 'Designed and developed by <strong class="text-amber-400">Group 4 Members</strong>',
+        bottomHome: "Home",
+        bottomMessage: "Message",
+        installTitle: "Install Admas Library app",
+        installSub: "Add it to your home screen for quick access.",
+        installBtn: "Install app",
+        notNowBtn: "Not now",
+        savedModalEyebrow: "Your Reading List",
+        savedModalTitle: "❤️ Saved Books",
+        noSavedTitle: "No saved books yet",
+        noSavedSub: "Tap the heart icon on any book card to save it here.",
+        borrowShort: "Borrow",
+        removeBtn: "Remove",
+        closeBtn: "Close",
+        reqModalEyebrow: "Circulation History",
+        reqModalTitle: "📌 My Borrowing Requests",
+        noRequestsTitle: "No borrowing requests yet",
+        noRequestsSub: "Select a book from the catalog or fill out the Borrowing Request Form.",
+        loanFooterNote: "Standard loan period: 14 days",
+        reservedBadge: (shelf) => `Reserved • Shelf ${shelf}`,
+        cancelReturnBtn: "Cancel / Return",
+        modalShelfLabel: "Shelf Location",
+        modalIsbnLabel: "ISBN Number",
+        toastInstalled: "Admas Library app installed!",
+        toastInstallManual: "To install: tap your browser menu and select 'Add to Home screen'.",
+        toastSaved: (title) => `Saved "${title}"`,
+        toastRemovedSaved: (title) => `Removed "${title}" from saved`,
+        toastNeedsActivation: (email) => `Request saved! Check ${email} to activate email notifications.`,
+        toastSubmittedEmail: (email) => `Request submitted & emailed to ${email}!`,
+        toastSavedFallback: (email) => `Request saved! (Email check needed for ${email})`,
+        toastReturned: (title) => `Returned "${title}" to shelf.`,
+        toastMessageSent: "Your message has been sent to Bishoftu Campus Library!"
       },
       am: {
-        navCatalog: "መጽሐፍት",
-        navInfo: "ስለ ቤተ-መጽሐፍት",
+        docTitle: "አድማስ ዩኒቨርሲቲ ቢሾፍቱ ካምፓስ የኦንላይን ቤተ-መጽሐፍት",
+        topAnnouncement: 'የቢሾፍቱ ካምፓስ ዋና ቤተ-መጽሐፍት <strong class="text-white">ዛሬ ክፍት ነው (8:00 AM – 8:00 PM)</strong>',
+        siteTitle: "አድማስ ዩኒቨርሲቲ ቢሾፍቱ ካምፓስ የኦንላይን ቤተ-መጽሐፍት",
+        siteSubtitle: "የአካዳሚክ ካታሎግ • ቀጥታ ስርጭት • የካምፓስ ቤተ-መጽሐፍት ፖርታል",
+        navCatalog: "ካታሎግ",
+        navInfo: "የቤተ-መጽሐፍት መረጃ",
         navBorrow: "መጽሐፍ ይዋሱ",
-        navMessage: "መልዕክት",
+        navMessage: "መልዕክትዎ",
+        mobileCatalog: "ካታሎግ እና 6 ኮርሶች",
+        mobileSaved: "የተቀመጡ መጽሐፍት",
+        mobileBorrow: "የመዋስ ጥያቄ ቅጽ",
+        mobileMessage: "መልዕክትዎ እና አድራሻ",
+        mobileInfo: "የቤተ-መጽሐፍት መረጃ",
         searchBtn: "ፈልግ",
         borrowPill: "ይዋሱ",
-        langSwitch: "EN"
+        langSwitch: "EN",
+        heroBadge: "አድማስ ዩኒቨርሲቲ ቢሾፍቱ ካምፓስ",
+        heroHeading: 'አድማስ ዩኒቨርሲቲ ቢሾፍቱ ካምፓስ <span class="text-amber-400">የኦንላይን ቤተ-መጽሐፍት</span>',
+        heroDesc: "በስድስት የትምህርት መርሃ-ግብሮች ያሉ መጽሐፍትን ይመልከቱ፣ በርዕስ፣ በደራሲ፣ በኮርስ ወይም በISBN ይፈልጉ፣ የመደርደሪያ ቦታን ያረጋግጡ፣ የቅጂ ብዛትን ይከታተሉ እና በቀጥታ የመዋስ ጥያቄ ያስገቡ።",
+        searchPlaceholder: "በርዕስ፣ በደራሲ፣ በኮርስ ወይም በISBN ይፈልጉ...",
+        browseCatalog: "ካታሎግ ይመልከቱ",
+        statTitlesLabel: "የካታሎግ ርዕሶች",
+        statCoursesSub: "6 ኮርሶች",
+        statAvailableLabel: "የሚገኙ ቅጂዎች",
+        statLiveSub: "ቀጥታ ቆጠራ",
+        statCheckedOutLabel: "የተወሰዱ",
+        statViewRequests: "ጥያቄዎቼን ይመልከቱ →",
+        statHoursLabel: "የካምፓስ ሰዓት",
+        statHoursSub: "ሰኞ – ቅዳሜ • ቢሾፍቱ",
+        catalogEyebrow: "የአካዳሚክ ኮርሶች",
+        catalogHeading: "የመጽሐፍት ምድቦች እና ካታሎግ",
+        savedLabel: "የተቀመጡ",
+        allCoursesLabel: "ሁሉም ኮርሶች (6)",
+        showingBooks: (shown, total) => `ከ${total} መጽሐፍት ${shown} እየታዩ ነው`,
+        noMatchingBooks: "የሚዛመድ መጽሐፍ አልተገኘም።",
+        recentBadge: "አዲስ",
+        removeFromSaved: "ከተቀመጡት አስወግድ",
+        saveBook: "መጽሐፍ አስቀምጥ",
+        shelfLabel: "መደርደሪያ:",
+        checkedOut: "ተወስዷል",
+        availableCopies: (avail, total) => `ከ${total} ${avail} ይገኛሉ`,
+        detailsBtn: "ዝርዝር",
+        borrowBookBtn: "መጽሐፍ ይዋሱ",
+        byPrefix: "ደራሲ፡",
+        borrowEyebrow: "የተማሪዎች የስርጭት ዴስክ",
+        borrowHeading: "የኦንላይን መጽሐፍ መዋስ ጥያቄ",
+        borrowDesc: "ወደ ቢሾፍቱ ካምፓስ ቤተ-መጽሐፍት ከመምጣትዎ በፊት የሚፈልጓቸውን መጽሐፍት በኦንላይን ያስይዙ። ሲላክ የሚገኙ ቅጂዎች ወዲያውኑ ይዘመናሉ እና ለቤተ-መጽሐፍቱ ኢሜይል ይላካል።",
+        policyTitle: "📌 የቢሾፍቱ ካምፓስ የመዋስ ፖሊሲ",
+        policyId: "✓ <strong>ትክክለኛ መታወቂያ፡</strong> ሲረከቡ የአድማስ ዩኒቨርሲቲ የተማሪ መታወቂያ ያቅርቡ።",
+        policyLoan: "✓ <strong>የመዋስ ጊዜ፡</strong> መደበኛው የመዋስ ቆይታ <strong>14 ቀናት</strong> ነው።",
+        policyStock: "✓ <strong>ቀጥታ ክምችት፡</strong> ቅጂው 0 ሲሆን በራስ-ሰር <strong>ተወስዷል</strong> ይላል።",
+        viewActiveRequests: "ንቁ ጥያቄዎችዎን ይመልከቱ",
+        borrowFormTitle: "የመዋስ ጥያቄ ቅጽ",
+        requiredNote: "* ምልክት የተደረገባቸው ሁሉም ቦታዎች ያስፈልጋሉ።",
+        labelStudentName: "የተማሪ ስም *",
+        placeholderStudentName: "ለምሳሌ፡ አቤል አወቀ",
+        labelStudentId: "የተማሪ መታወቂያ ቁጥር *",
+        placeholderStudentId: "ለምሳሌ፡ 0034/25",
+        labelStudentEmail: "የተማሪ ኢሜይል *",
+        placeholderStudentEmail: "student@example.com",
+        labelCourse: "ኮርስ *",
+        chooseCourse: "ኮርስ ይምረጡ...",
+        labelSelectBook: "መጽሐፍ ይምረጡ *",
+        chooseBook: "መጽሐፍ ይምረጡ...",
+        availableShort: "ይገኛል",
+        submitBorrowBtn: "የመዋስ ጥያቄ ያስገቡ",
+        submittingBorrowBtn: "በመላክ ላይ...",
+        contactEyebrow: "አድራሻ እና ጥያቄዎች",
+        contactHeading: "መልዕክትዎ",
+        contactDesc: "ስለ መጽሐፍት አቅርቦት፣ የማጣቀሻ ቁሳቁሶች ወይም የቤተ-መጽሐፍት ድጋፍ በአድማስ ዩኒቨርሲቲ ቢሾፍቱ ካምፓስ ጥያቄ አለዎት? በቀጥታ መልዕክት ይላኩልን።",
+        campusLocationLabel: "የካምፓስ አድራሻ",
+        campusLocationVal: "አድማስ ዩኒቨርሲቲ፣ ቢሾፍቱ ካምፓስ",
+        phoneLabel: "የቤተ-መጽሐፍት ስልክ",
+        emailLabel: "ይፋዊ ኢሜይል",
+        inquiryTitle: "ቀጥታ ጥያቄ ይላኩ",
+        inquirySub: "በመደበኛ የቤተ-መጽሐፍት የስራ ሰዓት (8:00 AM – 8:00 PM) ምላሽ እንሰጣለን።",
+        labelYourName: "ስምዎ *",
+        placeholderYourName: "ሙሉ ስምዎ",
+        labelYourEmail: "ኢሜይልዎ *",
+        placeholderYourEmail: "you@example.com",
+        labelSubject: "ርዕሰ ጉዳይ *",
+        placeholderSubject: "ለምሳሌ፡ የመጽሐፍ አቅርቦት ወይም የቤተ-መጽሐፍት ድጋፍ",
+        labelMessage: "መልዕክትዎ *",
+        placeholderMessage: "መልዕክትዎን ይጻፉ...",
+        sendMessageBtn: "መልዕክትዎን ይላኩ",
+        infoEyebrow: "የቤተ-መጽሐፍት መረጃ",
+        infoHeading: "አድማስ ዩኒቨርሲቲ ቢሾፍቱ ካምፓስ ቤተ-መጽሐፍት",
+        infoDesc: 'ለ<strong class="text-slate-900 dark:text-white">አድማስ ዩኒቨርሲቲ ቢሾፍቱ ካምፓስ</strong> የተዘጋጀ የኦንላይን ቤተ-መጽሐፍት ፖርታል፣ በስድስት የትምህርት መርሃ-ግብሮች ያሉ ተማሪዎችን የሚደግፍ።',
+        hoursCardTitle: "🕒 የቤተ-መጽሐፍት ሰዓት",
+        monFri: "ሰኞ – ዓርብ:",
+        sat: "ቅዳሜ:",
+        sun: "እሁድ:",
+        closed: "ዝግ ነው",
+        rulesCardTitle: "📋 የመዋስ ህጎች",
+        rule1: "ትክክለኛ የቢሾፍቱ ካምፓስ መታወቂያ ያስፈልጋል።",
+        rule2: "መደበኛው የመዋስ ጊዜ <strong>14 ቀናት</strong> ነው።",
+        rule3: "ቅጂዎች በቀጥታ ይቀንሳሉ፤ 0 ሲሆን <strong>ተወስዷል</strong> ይላል።",
+        coursesCardTitle: "🎓 የአካዳሚክ ኮርሶች",
+        coursesCardList: "ኮምፒውተር ሳይንስ፣ ቢዝነስ ማኔጅመንት፣ ማርኬቲንግ ማኔጅመንት፣ አካውንቲንግ እና ፋይናንስ፣ ሆቴል እና ቱሪዝም ማኔጅመንት፣ እና HNS እና ዳታቤዝ አስተዳደር።",
+        contactCardTitle: "📍 የመገኛ መረጃ",
+        campusShort: "ካምፓስ:",
+        campusVal: "አድማስ ዩኒቨርሲቲ፣ ቢሾፍቱ",
+        phoneShort: "ስልክ:",
+        emailShort: "ኢሜይል:",
+        footerTitle: 'አድማስ ዩኒቨርሲቲ ቢሾፍቱ ካምፓስ <span class="text-amber-400">የኦንላይን ቤተ-መጽሐፍት</span>',
+        footerSub: "ቢሾፍቱ ካምፓስ • የኦንላይን ቤተ-መጽሐፍት",
+        footerCopyright: "© 2026 አድማስ ዩኒቨርሲቲ ቢሾፍቱ ካምፓስ የኦንላይን ቤተ-መጽሐፍት",
+        footerCredit: 'የተነደፈው እና የተገነባው በ <strong class="text-amber-400">ግሩፕ 4 አባላት</strong>',
+        bottomHome: "መነሻ",
+        bottomMessage: "መልዕክት",
+        installTitle: "የአድማስ ቤተ-መጽሐፍት መተግበሪያን ይጫኑ",
+        installSub: "በፍጥነት ለመግባት በመነሻ ማያዎ ላይ ያክሉት።",
+        installBtn: "መተግበሪያ ጫን",
+        notNowBtn: "አሁን አይደለም",
+        savedModalEyebrow: "የንባብ ዝርዝርዎ",
+        savedModalTitle: "❤️ የተቀመጡ መጽሐፍት",
+        noSavedTitle: "የተቀመጡ መጽሐፍት የሉም",
+        noSavedSub: "እዚህ ለማስቀመጥ በማንኛውም መጽሐፍ ላይ የልብ ምልክቱን ይጫኑ።",
+        borrowShort: "ይዋሱ",
+        removeBtn: "አስወግድ",
+        closeBtn: "ዝጋ",
+        reqModalEyebrow: "የስርጭት ታሪክ",
+        reqModalTitle: "📌 የመዋስ ጥያቄዎቼ",
+        noRequestsTitle: "ምንም የመዋስ ጥያቄ የለም",
+        noRequestsSub: "ከካታሎጉ መጽሐፍ ይምረጡ ወይም የመዋስ ጥያቄ ቅጹን ይሙሉ።",
+        loanFooterNote: "መደበኛ የመዋስ ጊዜ፡ 14 ቀናት",
+        reservedBadge: (shelf) => `ተይዟል • መደርደሪያ ${shelf}`,
+        cancelReturnBtn: "ሰርዝ / መልስ",
+        modalShelfLabel: "የመደርደሪያ ቦታ",
+        modalIsbnLabel: "የISBN ቁጥር",
+        toastInstalled: "የአድማስ ቤተ-መጽሐፍት መተግበሪያ ተጭኗል!",
+        toastInstallManual: "ለመጫን፡ የአሳሽ ምናሌውን ተጭነው 'Add to Home screen' የሚለውን ይምረጡ።",
+        toastSaved: (title) => `"${title}" ተቀምጧል`,
+        toastRemovedSaved: (title) => `"${title}" ከተቀመጡት ተወግዷል`,
+        toastNeedsActivation: (email) => `ጥያቄ ተቀምጧል! የኢሜይል ማሳወቂያ ለማግበር ${email} ያረጋግጡ።`,
+        toastSubmittedEmail: (email) => `ጥያቄ ተልኳል እና ወደ ${email} ኢሜይል ተደርጓል!`,
+        toastSavedFallback: (email) => `ጥያቄ ተቀምጧል! (${email} ኢሜይል ማረጋገጫ ያስፈልገዋል)`,
+        toastReturned: (title) => `"${title}" ወደ መደርደሪያ ተመልሷል።`,
+        toastMessageSent: "መልዕክትዎ ወደ ቢሾፍቱ ካምፓስ ቤተ-መጽሐፍት ተልኳል!"
       }
     };
 
-    function toggleLanguage() {
-      currentLang = currentLang === "en" ? "am" : "en";
-      document.getElementById("lang-btn").textContent = i18n[currentLang].langSwitch;
+    function t(key) {
+      return i18n[currentLang][key] ?? i18n.en[key];
+    }
+
+    function getCategoryLabel(cat) {
+      return currentLang === "am" ? (categoryAmMap[cat] || cat) : cat;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang;
+      document.title = t("docTitle");
+      document.getElementById("lang-btn").textContent = t("langSwitch");
+
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (i18n[currentLang][key]) {
-          el.textContent = i18n[currentLang][key];
+        const val = t(key);
+        if (typeof val === "string") {
+          el.textContent = val;
         }
       });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        const val = t(key);
+        if (typeof val === "string") {
+          el.innerHTML = val;
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        const val = t(key);
+        if (typeof val === "string") {
+          el.placeholder = val;
+        }
+      });
+
+      const courseSelect = document.getElementById("borrow-course");
+      const currentCourse = courseSelect.value;
+      const categories = [...new Set(books.map(b => b.category))];
+      courseSelect.innerHTML = `<option value="">${t("chooseCourse")}</option>` + categories.map(cat => `
+        <option value="${cat}">${getCategoryLabel(cat)}</option>
+      `).join("");
+      courseSelect.value = currentCourse;
+
+      renderFilters();
+      renderBooks();
+      updateStatsAndDropdown();
+      renderSavedModalList();
+      renderMyRequestsList();
+      if (currentDetailsBookId !== null && !document.getElementById("details-modal").classList.contains("hidden")) {
+        openDetails(currentDetailsBookId);
+      }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "am" : "en";
+      applyTranslations();
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -1025,11 +1356,11 @@
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
         if (choice.outcome === "accepted") {
-          showToast("Admas Library app installed!");
+          showToast(t("toastInstalled"));
         }
         deferredPrompt = null;
       } else {
-        showToast("To install: tap your browser menu and select 'Add to Home screen'.");
+        showToast(t("toastInstallManual"));
       }
       dismissInstallBanner();
     }
@@ -1045,10 +1376,10 @@
       const book = books.find(b => b.id === id);
       if (idx === -1) {
         savedBookIds.push(id);
-        showToast(`Saved "${book.title}"`);
+        showToast(t("toastSaved")(book.title));
       } else {
         savedBookIds.splice(idx, 1);
-        showToast(`Removed "${book.title}" from saved`);
+        showToast(t("toastRemovedSaved")(book.title));
       }
       localStorage.setItem("admasSavedBooks", JSON.stringify(savedBookIds));
       updateSavedBadges();
@@ -1082,8 +1413,8 @@
         container.innerHTML = `
           <div class="text-center py-10 space-y-2">
             <p class="text-2xl">🤍</p>
-            <p class="text-sm font-bold text-slate-800 dark:text-slate-200">No saved books yet</p>
-            <p class="text-xs text-slate-500">Tap the heart icon on any book card to save it here.</p>
+            <p class="text-sm font-bold text-slate-800 dark:text-slate-200">${t("noSavedTitle")}</p>
+            <p class="text-xs text-slate-500">${t("noSavedSub")}</p>
           </div>
         `;
         return;
@@ -1091,13 +1422,13 @@
       container.innerHTML = saved.map(book => `
         <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">${book.category}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">${getCategoryLabel(book.category)}</span>
             <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1 truncate">${book.title}</h4>
             <p class="text-xs text-slate-500 truncate">${book.author}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button onclick="closeSavedModal(); selectForBorrow(${book.id})" class="px-3 py-1.5 rounded-lg bg-slate-950 dark:bg-sky-600 text-white text-xs font-bold cursor-pointer">Borrow</button>
-            <button onclick="toggleSaveBook(${book.id})" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-500 flex items-center justify-center hover:bg-rose-100 cursor-pointer" title="Remove">♥</button>
+            <button onclick="closeSavedModal(); selectForBorrow(${book.id})" class="px-3 py-1.5 rounded-lg bg-slate-950 dark:bg-sky-600 text-white text-xs font-bold cursor-pointer">${t("borrowShort")}</button>
+            <button onclick="toggleSaveBook(${book.id})" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-500 flex items-center justify-center hover:bg-rose-100 cursor-pointer" title="${t("removeBtn")}">♥</button>
           </div>
         </div>
       `).join("");
@@ -1132,13 +1463,14 @@
       container.innerHTML = categories.map(cat => {
         const count = cat === "All" ? books.length : books.filter(b => b.category === cat).length;
         const isActive = activeCategory === cat;
+        const label = cat === "All" ? t("allCoursesLabel") : getCategoryLabel(cat);
         return `
           <button onclick="setCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-2 border cursor-pointer ${
             isActive 
               ? 'bg-slate-950 dark:bg-sky-600 text-white border-transparent shadow-sm' 
               : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-400'
           }">
-            <span>${cat === 'All' ? 'All Courses (6)' : cat}</span>
+            <span>${label}</span>
             <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${isActive ? 'bg-sky-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${count}</span>
           </button>
         `;
@@ -1149,19 +1481,21 @@
       const filtered = books.filter(b => {
         const matchesCat = activeCategory === "All" || b.category === activeCategory;
         const q = searchQuery.toLowerCase();
+        const catAm = (categoryAmMap[b.category] || "").toLowerCase();
         const matchesSearch = b.title.toLowerCase().includes(q) || 
                               b.author.toLowerCase().includes(q) || 
                               b.category.toLowerCase().includes(q) ||
+                              catAm.includes(q) ||
                               b.isbn.toLowerCase().includes(q) ||
                               b.shelf.toLowerCase().includes(q);
         return matchesCat && matchesSearch;
       });
 
-      document.getElementById("book-count-badge").textContent = `Showing ${filtered.length} of ${books.length} books`;
+      document.getElementById("book-count-badge").textContent = t("showingBooks")(filtered.length, books.length);
       const grid = document.getElementById("books-grid");
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-center py-12 text-sm text-slate-500">No matching books found.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-center py-12 text-sm text-slate-500">${t("noMatchingBooks")}</div>`;
         return;
       }
 
@@ -1181,8 +1515,8 @@
               />
               <div class="book-cover-scrim text-white">
                 <div class="flex items-start justify-between gap-2">
-                  ${book.recent ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-400 text-slate-950 shadow-sm tracking-wide">RECENT</span>' : '<span></span>'}
-                  <button onclick="toggleSaveBook(${book.id}, event)" title="${isSaved ? 'Remove from saved' : 'Save book'}" class="w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow flex items-center justify-center transition cursor-pointer">
+                  ${book.recent ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-400 text-slate-950 shadow-sm tracking-wide">${t("recentBadge")}</span>` : '<span></span>'}
+                  <button onclick="toggleSaveBook(${book.id}, event)" title="${isSaved ? t("removeFromSaved") : t("saveBook")}" class="w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow flex items-center justify-center transition cursor-pointer">
                     <svg class="w-4 h-4 ${isSaved ? 'text-rose-500 fill-rose-500' : 'text-slate-600'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
                     </svg>
@@ -1199,13 +1533,13 @@
 
             <div class="p-4 flex-1 flex flex-col justify-between">
               <div>
-                <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 mb-2.5">${book.category}</span>
+                <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 mb-2.5">${getCategoryLabel(book.category)}</span>
 
                 <h4 class="font-bold text-[15px] text-slate-900 dark:text-white leading-snug">${book.title}</h4>
-                <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">By ${book.author}</p>
+                <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">${t("byPrefix")} ${book.author}</p>
 
                 <div class="flex items-center justify-between text-[11px] text-slate-500 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
-                  <span>Shelf: <strong class="text-slate-700 dark:text-slate-300">${book.shelf}</strong></span>
+                  <span>${t("shelfLabel")} <strong class="text-slate-700 dark:text-slate-300">${book.shelf}</strong></span>
                   <span class="truncate ml-2">ISBN: ${book.isbn}</span>
                 </div>
 
@@ -1216,7 +1550,7 @@
                       : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
                   }">
                     <span class="w-1.5 h-1.5 rounded-full ${isOut ? 'bg-rose-500' : 'bg-emerald-500'}"></span>
-                    ${isOut ? 'Checked Out' : `${book.available} of ${book.total} Available`}
+                    ${isOut ? t("checkedOut") : t("availableCopies")(book.available, book.total)}
                   </span>
                 </div>
 
@@ -1227,14 +1561,14 @@
 
               <div class="grid grid-cols-2 gap-2 mt-4 pt-2">
                 <button onclick="openDetails(${book.id})" class="py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
-                  Details
+                  ${t("detailsBtn")}
                 </button>
                 <button onclick="selectForBorrow(${book.id})" ${isOut ? 'disabled' : ''} class="py-2 rounded-xl text-xs font-bold transition ${
                   isOut 
                     ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed' 
                     : 'bg-slate-950 dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 text-white cursor-pointer'
                 }">
-                  ${isOut ? 'Checked Out' : 'Borrow Book'}
+                  ${isOut ? t("checkedOut") : t("borrowBookBtn")}
                 </button>
               </div>
             </div>
@@ -1256,9 +1590,9 @@
 
       const select = document.getElementById("borrow-book-select");
       const currentVal = select.value;
-      select.innerHTML = `<option value="">Choose a book...</option>` + books.map(b => `
+      select.innerHTML = `<option value="">${t("chooseBook")}</option>` + books.map(b => `
         <option value="${b.id}" ${b.available === 0 ? 'disabled' : ''}>
-          ${b.title} (${b.available > 0 ? b.available + ' available' : 'Checked Out'})
+          ${b.title} (${b.available > 0 ? b.available + ' ' + t("availableShort") : t("checkedOut")})
         </option>
       `).join("");
       select.value = currentVal;
@@ -1285,27 +1619,29 @@
     }
 
     function openDetails(id) {
+      currentDetailsBookId = id;
       const book = books.find(b => b.id === id);
       const modalImg = document.getElementById("modal-cover-img");
       modalImg.src = book.coverImg;
       modalImg.onerror = () => { modalImg.src = book.fallbackImg; };
-      document.getElementById("modal-category").textContent = book.category;
+      document.getElementById("modal-category").textContent = getCategoryLabel(book.category);
       document.getElementById("modal-title").textContent = book.title;
       document.getElementById("modal-landmark").textContent = book.landmarkLabel || "";
-      document.getElementById("modal-author").textContent = "By " + book.author;
+      document.getElementById("modal-author").textContent = `${t("byPrefix")} ${book.author}`;
       document.getElementById("modal-shelf").textContent = book.shelf;
       document.getElementById("modal-isbn").textContent = book.isbn;
       document.getElementById("modal-desc").textContent = book.desc;
       
       const btn = document.getElementById("modal-borrow-btn");
       btn.disabled = book.available === 0;
-      btn.textContent = book.available === 0 ? "Checked Out" : "Borrow Book";
+      btn.textContent = book.available === 0 ? t("checkedOut") : t("borrowBookBtn");
       btn.onclick = () => { closeModal(); selectForBorrow(book.id); };
 
       document.getElementById("details-modal").classList.remove("hidden");
     }
 
     function closeModal() {
+      currentDetailsBookId = null;
       document.getElementById("details-modal").classList.add("hidden");
     }
 
@@ -1358,9 +1694,8 @@
       if (!book || book.available <= 0) return;
 
       const submitBtn = document.getElementById("borrow-submit-btn");
-      const originalBtnText = submitBtn.textContent;
       submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting & Sending Email...";
+      submitBtn.textContent = t("submittingBorrowBtn");
 
       book.available -= 1;
       const submittedAt = formatSubmittedDate(new Date());
@@ -1398,15 +1733,15 @@
         const needsActivation = typeof result.message === "string" && result.message.toLowerCase().includes("activate");
         showToast(
           needsActivation
-            ? `Request saved! Check ${LIBRARY_RECIPIENT_EMAIL} to activate email notifications.`
-            : `Request submitted & emailed to ${LIBRARY_RECIPIENT_EMAIL}!`
+            ? t("toastNeedsActivation")(LIBRARY_RECIPIENT_EMAIL)
+            : t("toastSubmittedEmail")(LIBRARY_RECIPIENT_EMAIL)
         );
       } catch (err) {
         e.target.reset();
-        showToast(`Request saved! (Email check needed for ${LIBRARY_RECIPIENT_EMAIL})`);
+        showToast(t("toastSavedFallback")(LIBRARY_RECIPIENT_EMAIL));
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
+        submitBtn.textContent = t("submitBorrowBtn");
       }
     }
 
@@ -1426,8 +1761,8 @@
         list.innerHTML = `
           <div class="text-center py-10 space-y-2">
             <p class="text-2xl">📚</p>
-            <p class="text-sm font-bold text-slate-800 dark:text-slate-200">No borrowing requests yet</p>
-            <p class="text-xs text-slate-500">Select a book from the catalog or fill out the Borrowing Request Form.</p>
+            <p class="text-sm font-bold text-slate-800 dark:text-slate-200">${t("noRequestsTitle")}</p>
+            <p class="text-xs text-slate-500">${t("noRequestsSub")}</p>
           </div>
         `;
         return;
@@ -1436,12 +1771,12 @@
       list.innerHTML = myRequests.map(req => `
         <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Reserved • Shelf ${req.shelf}</span>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${t("reservedBadge")(req.shelf)}</span>
             <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1.5">${req.bookTitle}</h4>
             <p class="text-xs text-slate-500 mt-0.5">${req.studentName} (${req.studentId}) • ${req.date}</p>
           </div>
           <button onclick="returnBook(${req.reqId})" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition cursor-pointer shrink-0">
-            Cancel / Return
+            ${t("cancelReturnBtn")}
           </button>
         </div>
       `).join("");
@@ -1459,14 +1794,14 @@
         renderBooks();
         updateStatsAndDropdown();
         renderMyRequestsList();
-        showToast(`Returned "${req.bookTitle}" to shelf.`);
+        showToast(t("toastReturned")(req.bookTitle));
       }
     }
 
     function handleMessageSubmit(e) {
       e.preventDefault();
       e.target.reset();
-      showToast("Your message has been sent to Bishoftu Campus Library!");
+      showToast(t("toastMessageSent"));
     }
 
     function showToast(msg) {
@@ -1485,9 +1820,7 @@
     initHeroBackgroundSlideshow();
     initInstallBanner();
     updateSavedBadges();
-    renderFilters();
-    renderBooks();
-    updateStatsAndDropdown();
+    applyTranslations();
   </script>
 </body>
 </html>
