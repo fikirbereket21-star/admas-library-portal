@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="theme-color" content="#0a1f38" />
-  <title>Admas University Bishoftu Campus Online Library (Fikir)</title>
+  <title>Admas University Bishoftu Campus Online Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -175,7 +175,7 @@
             Admas University Bishoftu Campus Online Library
           </h1>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate">
-            Academic Catalog • Live Circulation • Campus Library Portal (Fikir)
+            Academic Catalog • Live Circulation • Campus Library Portal
           </p>
         </div>
       </a>
@@ -256,8 +256,7 @@
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 bg-slate-950/55 backdrop-blur-md border border-sky-400/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-sky-200">
           <span>●</span>
-          <span>Admas University Bishoftu Campus • Fikir</span>
-          <span id="bg-slide-counter" class="text-amber-300 font-bold ml-1">1 / 8</span>
+          <span>Admas University Bishoftu Campus</span>
         </div>
 
         <h2 class="hero-text-shadow text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
@@ -750,16 +749,11 @@
     const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${LIBRARY_RECIPIENT_EMAIL}`;
 
     const HERO_BACKGROUND_IMAGES = [
-      {
-        src: "./images/library-counter.jpg",
-        fallback: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1920&q=85"
-      },
+      // 1. መጽሐፍ ወደ ላይ የተደረደረ (Tall stacked library shelves)
       { src: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=85" },
-      { src: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1920&q=85" },
+      // 2. ግማሽ ሰርክል የሚመስል እና በመጽሐፍ የተሞላ (Curved/arch library filled with books)
       { src: "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=1920&q=85" },
-      { src: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1920&q=85" },
-      { src: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1920&q=85" },
-      { src: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=85" },
+      // 3. ፊት ለፊት የተደረደሩ መጽሐፍት የሚታይበት (Front-facing rows of books)
       { src: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1920&q=85" }
     ];
     const BG_SLIDE_INTERVAL_MS = 5000;
@@ -780,7 +774,6 @@
 
     function initHeroBackgroundSlideshow() {
       const container = document.getElementById("hero-slides-container");
-      const counter = document.getElementById("bg-slide-counter");
       if (!container || HERO_BACKGROUND_IMAGES.length === 0) return;
 
       container.innerHTML = HERO_BACKGROUND_IMAGES.map((_, idx) => `
@@ -792,17 +785,10 @@
         preloadSlideImage(item, slides[idx]);
       });
 
-      if (counter) {
-        counter.textContent = `1 / ${HERO_BACKGROUND_IMAGES.length}`;
-      }
-
       setInterval(() => {
         slides[currentBgIndex].classList.remove("active");
         currentBgIndex = (currentBgIndex + 1) % slides.length;
         slides[currentBgIndex].classList.add("active");
-        if (counter) {
-          counter.textContent = `${currentBgIndex + 1} / ${slides.length}`;
-        }
       }, BG_SLIDE_INTERVAL_MS);
     }
 
@@ -1333,7 +1319,7 @@
         _subject: `New Borrowing Request - ${payload.bookTitle}`,
         _template: "table",
         _replyto: payload.studentEmail,
-        Portal: "Admas University Bishoftu Campus Online Library (Fikir)",
+        Portal: "Admas University Bishoftu Campus Online Library",
         "Student Name": payload.studentName,
         "Student ID": payload.studentId,
         "Student Email": payload.studentEmail,
